@@ -1,0 +1,522 @@
+/* ==========================================================================
+   Cofe Break — Script Principal (Leve, Sem Dependências, Acessível)
+   ========================================================================== */
+
+(() => {
+  "use strict";
+
+  const DATA = window.COFE_BREAK_DATA;
+  const FALLBACK_IMG =
+    "data:image/svg+xml;charset=UTF-8," +
+    encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+        <rect width="800" height="600" fill="#E9D5BC"/>
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle"
+              font-family="Georgia,serif" font-size="34" fill="#5C4433">
+          Cofe Break
+        </text>
+      </svg>`
+    );
+
+  // --------------------------------------------------------------------------
+  // 1. Tema Claro / Escuro (preferência lembrada + prefers-color-scheme)
+  // --------------------------------------------------------------------------
+  const themeBtn = document.getElementById("theme-toggle");
+  const root = document.documentElement;
+  const THEME_KEY = "cofebreak_theme";
+
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    if (themeBtn) {
+      const isDark = theme === "dark";
+      themeBtn.setAttribute("aria-pressed", String(isDark));
+      themeBtn.setAttribute(
+        "aria-label",
+        isDark ? "Ativar modo claro" : "Ativar modo escuro"
+      );
+      themeBtn.innerHTML = isDark
+        ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`
+        : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>`;
+    }
+  }
+
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  const preferredDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(savedTheme || (preferredDark ? "dark" : "light"));
+
+  themeBtn?.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+  });
+
+  // --------------------------------------------------------------------------
+  // 2. Menu Mobile Acessível
+  // --------------------------------------------------------------------------
+  const menuOpenBtn = document.getElementById("menu-open");
+  const menuCloseBtn = document.getElementById("menu-close");
+  const drawer = document.getElementById("mobile-drawer");
+  const drawerBackdrop = drawer?.querySelector(".mobile-drawer__backdrop");
+
+  function setDrawer(open) {
+    if (!drawer || !menuOpenBtn) return;
+    drawer.classList.toggle("is-open", open);
+    drawer.setAttribute("aria-hidden", String(!open));
+    menuOpenBtn.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      menuCloseBtn?.focus();
+    } else {
+      menuOpenBtn.focus();
+    }
+  }
+
+  menuOpenBtn?.addEventListener("click", () => setDrawer(true));
+  menuCloseBtn?.addEventListener("click", () => setDrawer(false));
+  drawerBackdrop?.addEventListener("click", () => setDrawer(false));
+  drawer?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setDrawer(false));
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (drawer?.classList.contains("is-open")) setDrawer(false);
+      if (lightbox?.classList.contains("is-open")) closeLightbox();
+    }
+  });
+
+  // --------------------------------------------------------------------------
+  // 3. Scrollspy eficiente via IntersectionObserver
+  // --------------------------------------------------------------------------
+  const navLinks = Array.from(document.querySelectorAll('.nav-desktop a[href^="#"]'));
+  const observedSections = navLinks
+    .map((a) => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window && observedSections.length) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            navLinks.forEach((a) => {
+              if (a.getAttribute("href") === id) {
+                a.setAttribute("aria-current", "location");
+              } else {
+                a.removeAttribute("aria-current");
+              }
+            });
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+    observedSections.forEach((sec) => spy.observe(sec));
+  }
+
+  // --------------------------------------------------------------------------
+  // 4. Cardápio com Abas Acessíveis (teclado + renderização otimizada)
+  // --------------------------------------------------------------------------
+  const tabList = document.getElementById("menu-tabs");
+  const menuPanel = document.getElementById("menu-panel");
+  let activeCategory = DATA.categories[0].id;
+
+  function renderMenu(categoryId) {
+    activeCategory = categoryId;
+    const items = DATA.menu[categoryId] || [];
+
+    tabList.querySelectorAll('[role="tab"]').forEach((btn) => {
+      const isActive = btn.dataset.cat === categoryId;
+      btn.setAttribute("aria-selected", String(isActive));
+      btn.tabIndex = isActive ? 0 : -1;
+    });
+
+    menuPanel.setAttribute("aria-labelledby", `tab-${categoryId}`);
+    menuPanel.innerHTML = items
+      .map(
+        (item) => `
+      <article class="menu-card">
+        <div class="menu-card__media">
+          <img
+            class="menu-card__img"
+            src="${item.img}"
+            alt="${item.alt}"
+            width="800"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="menu-card__tag">${item.tag}</span>
+        </div>
+        <div class="menu-card__body">
+          <div class="menu-card__top">
+            <h3 class="menu-card__title">${item.name}</h3>
+            <span class="menu-card__price">${item.price}</span>
+          </div>
+          <p class="menu-card__desc">${item.desc}</p>
+        </div>
+      </article>`
+      )
+      .join("");
+
+    menuPanel.querySelectorAll("img").forEach((img) => {
+      img.addEventListener("error", () => {
+        img.src = FALLBACK_IMG;
+      }, { once: true });
+    });
+  }
+
+  if (tabList && menuPanel) {
+    tabList.innerHTML = DATA.categories
+      .map(
+        (cat, idx) => `
+      <button
+        type="button"
+        role="tab"
+        class="tab-btn"
+        id="tab-${cat.id}"
+        data-cat="${cat.id}"
+        aria-selected="${idx === 0}"
+        aria-controls="menu-panel"
+        tabindex="${idx === 0 ? 0 : -1}"
+      >${cat.label}</button>`
+      )
+      .join("");
+
+    const tabButtons = Array.from(tabList.querySelectorAll('[role="tab"]'));
+    tabButtons.forEach((btn, index) => {
+      btn.addEventListener("click", () => renderMenu(btn.dataset.cat));
+      btn.addEventListener("keydown", (e) => {
+        let nextIndex = null;
+        if (e.key === "ArrowRight") nextIndex = (index + 1) % tabButtons.length;
+        if (e.key === "ArrowLeft") nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;
+        if (e.key === "Home") nextIndex = 0;
+        if (e.key === "End") nextIndex = tabButtons.length - 1;
+        if (nextIndex !== null) {
+          e.preventDefault();
+          tabButtons[nextIndex].focus();
+          renderMenu(tabButtons[nextIndex].dataset.cat);
+        }
+      });
+    });
+
+    renderMenu(activeCategory);
+  }
+
+  // --------------------------------------------------------------------------
+  // 5. Galeria + Lightbox Acessível
+  // --------------------------------------------------------------------------
+  const galleryGrid = document.getElementById("gallery-grid");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxClose = document.getElementById("lightbox-close");
+  const lightboxPrev = document.getElementById("lightbox-prev");
+  const lightboxNext = document.getElementById("lightbox-next");
+  let lightboxIndex = 0;
+  let lastFocusedEl = null;
+
+  function updateLightbox(index) {
+    lightboxIndex = (index + DATA.gallery.length) % DATA.gallery.length;
+    const item = DATA.gallery[lightboxIndex];
+    lightboxImg.src = item.img;
+    lightboxImg.alt = item.alt;
+    lightboxCaption.textContent = item.caption;
+  }
+
+  function openLightbox(index, triggerEl) {
+    lastFocusedEl = triggerEl;
+    updateLightbox(index);
+    lightbox.classList.add("is-open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    lightboxClose.focus();
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    lastFocusedEl?.focus();
+  }
+
+  if (galleryGrid) {
+    galleryGrid.innerHTML = DATA.gallery
+      .map(
+        (item, idx) => `
+      <button type="button" class="gallery-item" data-index="${idx}" aria-label="Ampliar foto: ${item.caption}">
+        <img src="${item.img}" alt="${item.alt}" width="800" height="600" loading="lazy" decoding="async" />
+        <span class="gallery-item__caption">${item.caption}</span>
+      </button>`
+      )
+      .join("");
+
+    galleryGrid.querySelectorAll(".gallery-item").forEach((btn) => {
+      btn.addEventListener("click", () => openLightbox(Number(btn.dataset.index), btn));
+      btn.querySelector("img")?.addEventListener("error", (e) => {
+        e.currentTarget.src = FALLBACK_IMG;
+      }, { once: true });
+    });
+  }
+
+  lightboxClose?.addEventListener("click", closeLightbox);
+  lightboxPrev?.addEventListener("click", () => updateLightbox(lightboxIndex - 1));
+  lightboxNext?.addEventListener("click", () => updateLightbox(lightboxIndex + 1));
+  lightbox?.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox?.classList.contains("is-open")) return;
+    if (e.key === "ArrowLeft") updateLightbox(lightboxIndex - 1);
+    if (e.key === "ArrowRight") updateLightbox(lightboxIndex + 1);
+  });
+
+  // --------------------------------------------------------------------------
+  // 6. Depoimentos
+  // --------------------------------------------------------------------------
+  const testimonialsGrid = document.getElementById("testimonials-grid");
+  if (testimonialsGrid) {
+    testimonialsGrid.innerHTML = DATA.testimonials
+      .map(
+        (t) => `
+      <article class="testimonial-card">
+        <div>
+          <div class="testimonial-card__stars" aria-label="Avaliação 5 de 5 estrelas">★★★★★</div>
+          <p class="testimonial-card__quote">“${t.quote}”</p>
+        </div>
+        <div class="testimonial-card__author">
+          <span class="testimonial-card__avatar" aria-hidden="true">${t.initials}</span>
+          <div>
+            <span class="testimonial-card__name">${t.name}</span>
+            <span class="testimonial-card__role">${t.role}</span>
+          </div>
+        </div>
+      </article>`
+      )
+      .join("");
+  }
+
+  // --------------------------------------------------------------------------
+  // 7. Clube Cofe Break — Login / Cadastro Otimizado (apenas frontend)
+  // --------------------------------------------------------------------------
+  const USERS_KEY = "cofebreak_users_v1";
+  const SESSION_KEY = "cofebreak_session_v1";
+
+  const authView = document.getElementById("auth-view");
+  const memberView = document.getElementById("member-view");
+  const authTabLogin = document.getElementById("auth-tab-login");
+  const authTabRegister = document.getElementById("auth-tab-register");
+  const loginForm = document.getElementById("login-form");
+  const registerForm = document.getElementById("register-form");
+  const authStatus = document.getElementById("auth-status");
+  const headerClubBtn = document.getElementById("header-club-btn");
+
+  const memberNameEl = document.getElementById("member-name");
+  const memberEmailEl = document.getElementById("member-email");
+  const stampsGrid = document.getElementById("stamps-grid");
+  const stampsCounter = document.getElementById("stamps-counter");
+  const addStampBtn = document.getElementById("add-stamp-btn");
+  const logoutBtn = document.getElementById("logout-btn");
+
+  const getUsers = () => {
+    try {
+      return JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  };
+  const saveUsers = (users) => localStorage.setItem(USERS_KEY, JSON.stringify(users));
+
+  const getSession = () => {
+    try {
+      return JSON.parse(
+        localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY) || "null"
+      );
+    } catch {
+      return null;
+    }
+  };
+
+  function setStatus(message, type) {
+    if (!authStatus) return;
+    authStatus.textContent = message;
+    authStatus.className = `form-status is-visible form-status--${type}`;
+  }
+
+  function clearStatus() {
+    if (!authStatus) return;
+    authStatus.className = "form-status";
+    authStatus.textContent = "";
+  }
+
+  function switchAuthMode(mode) {
+    const isLogin = mode === "login";
+    authTabLogin?.setAttribute("aria-selected", String(isLogin));
+    authTabRegister?.setAttribute("aria-selected", String(!isLogin));
+    if (loginForm) loginForm.hidden = !isLogin;
+    if (registerForm) registerForm.hidden = isLogin;
+    clearStatus();
+  }
+
+  authTabLogin?.addEventListener("click", () => switchAuthMode("login"));
+  authTabRegister?.addEventListener("click", () => switchAuthMode("register"));
+
+  // Mostrar/ocultar senha
+  document.querySelectorAll(".toggle-pass").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const input = document.getElementById(btn.dataset.target);
+      if (!input) return;
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.textContent = show ? "Ocultar" : "Mostrar";
+      btn.setAttribute("aria-pressed", String(show));
+    });
+  });
+
+  function setFieldError(inputId, errorId, message) {
+    const input = document.getElementById(inputId);
+    const err = document.getElementById(errorId);
+    if (input) input.setAttribute("aria-invalid", String(Boolean(message)));
+    if (err) err.textContent = message || "";
+  }
+
+  const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  function renderMember(user) {
+    if (!authView || !memberView) return;
+    authView.hidden = true;
+    memberView.hidden = false;
+    memberNameEl.textContent = `Olá, ${user.name}!`;
+    memberEmailEl.textContent = user.email;
+    if (headerClubBtn) headerClubBtn.textContent = `Olá, ${user.name.split(" ")[0]}`;
+
+    const stamps = Math.min(10, Math.max(0, user.stamps || 0));
+    stampsCounter.textContent =
+      stamps >= 10
+        ? "Parabéns! Você completou 10 selos e ganhou 1 café especial grátis."
+        : `${stamps} de 10 selos acumulados — faltam ${10 - stamps} para seu café grátis.`;
+
+    stampsGrid.innerHTML = Array.from({ length: 10 }, (_, i) => {
+      const filled = i < stamps;
+      return `<div class="stamp ${filled ? "is-filled" : ""}" aria-label="Selo ${i + 1}: ${
+        filled ? "preenchido" : "vazio"
+      }">${filled ? "☕" : i + 1}</div>`;
+    }).join("");
+  }
+
+  function renderLoggedOut() {
+    if (!authView || !memberView) return;
+    authView.hidden = false;
+    memberView.hidden = true;
+    if (headerClubBtn) headerClubBtn.textContent = "Clube / Entrar";
+  }
+
+  // Cadastro
+  registerForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    clearStatus();
+
+    const name = document.getElementById("reg-name").value.trim();
+    const email = document.getElementById("reg-email").value.trim().toLowerCase();
+    const password = document.getElementById("reg-password").value;
+
+    let valid = true;
+    if (name.length < 2) {
+      setFieldError("reg-name", "reg-name-err", "Informe seu nome completo.");
+      valid = false;
+    } else setFieldError("reg-name", "reg-name-err", "");
+
+    if (!isValidEmail(email)) {
+      setFieldError("reg-email", "reg-email-err", "Digite um e-mail válido.");
+      valid = false;
+    } else setFieldError("reg-email", "reg-email-err", "");
+
+    if (password.length < 6) {
+      setFieldError("reg-password", "reg-password-err", "A senha precisa ter pelo menos 6 caracteres.");
+      valid = false;
+    } else setFieldError("reg-password", "reg-password-err", "");
+
+    if (!valid) return;
+
+    const users = getUsers();
+    if (users.some((u) => u.email === email)) {
+      setStatus("Já existe uma conta cadastrada com este e-mail. Tente entrar.", "error");
+      return;
+    }
+
+    const newUser = { name, email, password, stamps: 1 }; // 1 selo de boas-vindas
+    users.push(newUser);
+    saveUsers(users);
+    localStorage.setItem(SESSION_KEY, JSON.stringify(newUser));
+    registerForm.reset();
+    renderMember(newUser);
+  });
+
+  // Login
+  loginForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    clearStatus();
+
+    const email = document.getElementById("login-email").value.trim().toLowerCase();
+    const password = document.getElementById("login-password").value;
+    const remember = document.getElementById("login-remember").checked;
+
+    let valid = true;
+    if (!isValidEmail(email)) {
+      setFieldError("login-email", "login-email-err", "Digite um e-mail válido.");
+      valid = false;
+    } else setFieldError("login-email", "login-email-err", "");
+
+    if (!password) {
+      setFieldError("login-password", "login-password-err", "Digite sua senha.");
+      valid = false;
+    } else setFieldError("login-password", "login-password-err", "");
+
+    if (!valid) return;
+
+    const user = getUsers().find((u) => u.email === email && u.password === password);
+    if (!user) {
+      setStatus("E-mail ou senha não encontrados. Crie sua conta na aba 'Criar conta'.", "error");
+      return;
+    }
+
+    const storage = remember ? localStorage : sessionStorage;
+    storage.setItem(SESSION_KEY, JSON.stringify(user));
+    loginForm.reset();
+    renderMember(user);
+  });
+
+  // Acumular selo no cartão fidelidade (simulação frontend)
+  addStampBtn?.addEventListener("click", () => {
+    const session = getSession();
+    if (!session) return;
+    const users = getUsers();
+    const nextStamps = session.stamps >= 10 ? 1 : (session.stamps || 0) + 1;
+    session.stamps = nextStamps;
+
+    const idx = users.findIndex((u) => u.email === session.email);
+    if (idx >= 0) {
+      users[idx].stamps = nextStamps;
+      saveUsers(users);
+    }
+    if (localStorage.getItem(SESSION_KEY)) {
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    } else {
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    }
+    renderMember(session);
+  });
+
+  logoutBtn?.addEventListener("click", () => {
+    localStorage.removeItem(SESSION_KEY);
+    sessionStorage.removeItem(SESSION_KEY);
+    renderLoggedOut();
+    switchAuthMode("login");
+    setStatus("Você saiu da sua conta com segurança.", "success");
+  });
+
+  const existingSession = getSession();
+  if (existingSession) {
+    renderMember(existingSession);
+  }
+})();

@@ -1,1080 +1,1696 @@
-/* ==========================================================================
-   Cofe Break — Estilos Completos (Claro, Escuro, Modais e Acessibilidade)
-   ========================================================================== */
-
-:root {
-  --bg: #FAF6F0;
-  --surface: #F2EAE0;
-  --surface-elevated: #FFFDF9;
-  --text: #2A1E17;
-  --text-muted: #6B574B;
-  --accent: #8B4513;
-  --accent-hover: #6E340B;
-  --accent-soft: rgba(139, 69, 19, 0.12);
-  --border: rgba(42, 30, 23, 0.12);
-  --border-strong: rgba(42, 30, 23, 0.24);
-  --shadow-sm: 0 4px 14px rgba(42, 30, 23, 0.06);
-  --shadow-lg: 0 18px 40px rgba(42, 30, 23, 0.14);
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --transition: 0.22s ease;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-[data-theme="dark"] {
-  --bg: #17120F;
-  --surface: #211A15;
-  --surface-elevated: #2A211B;
-  --text: #F7EFE6;
-  --text-muted: #BBA89A;
-  --accent: #D98A4E;
-  --accent-hover: #E89F68;
-  --accent-soft: rgba(217, 138, 78, 0.16);
-  --border: rgba(247, 239, 230, 0.12);
-  --border-strong: rgba(247, 239, 230, 0.25);
-  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
-  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.45);
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: var(--font-sans);
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button,
-input {
-  font: inherit;
-}
-
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  background: var(--accent);
-  color: #fff;
-  padding: 0.65rem 1rem;
-  z-index: 2000;
-}
-.skip-link:focus {
-  left: 1rem;
-  top: 1rem;
-}
-
-.container {
-  width: min(1140px, calc(100% - 2rem));
-  margin-inline: auto;
-}
-
-/* ==========================================================================
-   Cabeçalho
-   ========================================================================== */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  height: 74px;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-family: var(--font-serif);
-  font-size: 1.55rem;
-  font-weight: 700;
-}
-
-.brand__mark {
-  font-size: 1.35rem;
-}
-
-.main-nav {
-  display: flex;
-  align-items: center;
-  gap: 1.6rem;
-}
-
-.main-nav a {
-  font-size: 0.94rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  transition: color var(--transition);
-}
-.main-nav a:hover {
-  color: var(--accent);
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.icon-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--surface-elevated);
-  color: var(--text);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: border-color var(--transition), background-color var(--transition);
-}
-.icon-btn:hover {
-  border-color: var(--accent);
-}
-
-.nav-toggle {
-  display: none;
-}
-
-.mobile-nav {
-  display: flex;
-  flex-direction: column;
-  padding: 1rem 1.5rem 1.25rem;
-  border-top: 1px solid var(--border);
-  background: var(--surface-elevated);
-  gap: 0.75rem;
-}
-.mobile-nav[hidden] {
-  display: none;
-}
-.mobile-nav a {
-  font-weight: 600;
-  padding: 0.35rem 0;
-}
-
-/* ==========================================================================
-   Botões & Tipografia
-   ========================================================================== */
-.eyebrow {
-  margin: 0 0 0.5rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.8rem 1.45rem;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.94rem;
-  cursor: pointer;
-  border: 1.5px solid transparent;
-  transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
-}
-.btn:active {
-  transform: scale(0.98);
-}
-
-.btn--primary {
-  background: var(--accent);
-  color: #FFFDF9;
-}
-.btn--primary:hover {
-  background: var(--accent-hover);
-}
-
-.btn--secondary {
-  background: transparent;
-  color: var(--text);
-  border-color: var(--border-strong);
-}
-.btn--secondary:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-/* ==========================================================================
-   Hero
-   ========================================================================== */
-.hero {
-  padding: 4.5rem 0 4rem;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  align-items: center;
-  gap: 3rem;
-}
-
-.hero__title {
-  margin: 0 0 1.1rem;
-  font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 4.5vw, 3.8rem);
-  line-height: 1.08;
-  font-weight: 700;
-}
-
-.hero__desc {
-  margin: 0 0 1.75rem;
-  font-size: 1.05rem;
-  color: var(--text-muted);
-  max-width: 52ch;
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem;
-  margin-bottom: 2.25rem;
-}
-
-.hero__stats {
-  list-style: none;
-  padding: 1.25rem 0 0;
-  margin: 0;
-  border-top: 1px solid var(--border);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-}
-
-.hero__stats li {
-  display: flex;
-  flex-direction: column;
-}
-
-.hero__stats strong {
-  font-family: var(--font-serif);
-  font-size: 1.65rem;
-  line-height: 1.1;
-  color: var(--accent);
-}
-
-.hero__stats span {
-  font-size: 0.84rem;
-  color: var(--text-muted);
-}
-
-.hero__media {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-lg);
-  aspect-ratio: 4 / 3;
-}
-
-.hero__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* ==========================================================================
-   Seções Gerais & Diferenciais
-   ========================================================================== */
-.section {
-  padding: 4.5rem 0;
-}
-
-.section--alt {
-  background: var(--surface);
-}
-
-.section__head {
-  text-align: center;
-  max-width: 640px;
-  margin: 0 auto 2.5rem;
-}
-
-.section__title {
-  margin: 0 0 0.65rem;
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
-  line-height: 1.15;
-}
-
-.section__desc {
-  margin: 0;
-  color: var(--text-muted);
-}
-
-.highlights-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-
-.highlight-item {
-  background: var(--surface-elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 1.75rem;
-  box-shadow: var(--shadow-sm);
-}
-
-.highlight-item__icon {
-  font-size: 1.75rem;
-  display: inline-block;
-  margin-bottom: 0.75rem;
-}
-
-.highlight-item__title {
-  margin: 0 0 0.4rem;
-  font-size: 1.1rem;
-}
-
-.highlight-item__desc {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.93rem;
-}
-
-/* ==========================================================================
-   Cardápio
-   ========================================================================== */
-.menu-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.65rem;
-  margin-bottom: 2.25rem;
-}
-
-.menu-tab {
-  padding: 0.65rem 1.25rem;
-  border-radius: 999px;
-  border: 1.5px solid var(--border);
-  background: var(--surface-elevated);
-  color: var(--text);
-  font-weight: 600;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: all var(--transition);
-}
-.menu-tab:hover {
-  border-color: var(--accent);
-}
-.menu-tab[aria-selected="true"] {
-  background: var(--accent);
-  color: #FFFDF9;
-  border-color: var(--accent);
-}
-
-.menu-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-
-.menu-card {
-  background: var(--surface-elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition), box-shadow var(--transition);
-}
-.menu-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-}
-
-.menu-card__media {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  background: var(--surface);
-  overflow: hidden;
-}
-
-.menu-card__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.menu-card__tag {
-  position: absolute;
-  top: 0.75rem;
-  left: 0.75rem;
-  background: rgba(23, 18, 15, 0.78);
-  color: #FFFDF9;
-  font-size: 0.74rem;
-  font-weight: 600;
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-}
-
-.menu-card__body {
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.menu-card__top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.75rem;
-  margin-bottom: 0.5rem;
-}
-
-.menu-card__title {
-  margin: 0;
-  font-size: 1.08rem;
-  font-weight: 700;
-}
-
-.menu-card__price {
-  font-weight: 700;
-  color: var(--accent);
-  white-space: nowrap;
-}
-
-.menu-card__desc {
-  margin: 0 0 1rem;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-.menu-card__details-btn {
-  margin-top: auto;
-  padding: 0.65rem 0 0;
-  border: none;
-  border-top: 1px solid var(--border);
-  background: transparent;
-  color: var(--accent);
-  font-weight: 600;
-  font-size: 0.88rem;
-  text-align: left;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  transition: color var(--transition);
-}
-.menu-card__details-btn:hover {
-  color: var(--accent-hover);
-  text-decoration: underline;
-}
-
-/* ==========================================================================
-   Galeria & Depoimentos & História
-   ========================================================================== */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-}
-
-.gallery-item {
-  position: relative;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  cursor: pointer;
-  border: 1px solid var(--border);
-  background: var(--surface-elevated);
-  padding: 0;
-}
-
-.gallery-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.35s ease;
-}
-.gallery-item:hover img {
-  transform: scale(1.05);
-}
-
-.testimonials-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-
-.testimonial-card {
-  background: var(--surface-elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 1.6rem;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.25rem;
-}
-
-.testimonial-card__quote {
-  margin: 0;
-  font-size: 0.96rem;
-  color: var(--text);
-}
-
-.testimonial-card__author {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.testimonial-card__avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 700;
-  display: grid;
-  place-items: center;
-  font-size: 0.85rem;
-}
-
-.story-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 3rem;
-}
-
-.story__media {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-lg);
-  aspect-ratio: 4 / 3;
-}
-.story__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.story__content p {
-  color: var(--text-muted);
-}
-
-/* ==========================================================================
-   Clube (Login / Cadastro / Recuperação)
-   ========================================================================== */
-.auth-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: start;
-  gap: 3rem;
-}
-
-.benefits-list {
-  list-style: none;
-  padding: 0;
-  margin: 1.5rem 0 0;
-  display: grid;
-  gap: 0.75rem;
-  font-weight: 500;
-}
-
-.auth-card {
-  background: var(--surface-elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 2rem;
-  box-shadow: var(--shadow-sm);
-}
-
-.auth-tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-  padding: 0.3rem;
-  background: var(--surface);
-  border-radius: 999px;
-  margin-bottom: 1.5rem;
-}
-
-.auth-tab {
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  font-weight: 600;
-  padding: 0.6rem;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all var(--transition);
-}
-.auth-tab[aria-selected="true"] {
-  background: var(--surface-elevated);
-  color: var(--text);
-  box-shadow: var(--shadow-sm);
-}
-
-.form-group {
-  margin-bottom: 1.1rem;
-}
-
-.form-label {
-  display: block;
-  font-size: 0.88rem;
-  font-weight: 600;
-  margin-bottom: 0.4rem;
-}
-
-.form-input {
-  width: 100%;
-  padding: 0.75rem 0.95rem;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid var(--border-strong);
-  background: var(--bg);
-  color: var(--text);
-  outline: none;
-  transition: border-color var(--transition);
-}
-.form-input:focus {
-  border-color: var(--accent);
-}
-
-.input-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.input-wrap .form-input {
-  padding-right: 4.5rem;
-}
-
-.toggle-pass {
-  position: absolute;
-  right: 0.65rem;
-  border: none;
-  background: transparent;
-  color: var(--accent);
-  font-size: 0.8rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.form-error {
-  margin: 0.35rem 0 0;
-  font-size: 0.8rem;
-  color: #C0392B;
-  min-height: 1em;
-}
-
-.form-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
-  font-size: 0.88rem;
-}
-
-.checkbox-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  cursor: pointer;
-}
-
-.link-btn {
-  border: none;
-  background: transparent;
-  color: var(--accent);
-  font-weight: 600;
-  font-size: 0.875rem;
-  cursor: pointer;
-  padding: 0.2rem;
-}
-.link-btn:hover {
-  text-decoration: underline;
-}
-
-.auth-status {
-  margin-top: 1rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  border-radius: var(--radius-sm);
-}
-.auth-status.is-error {
-  padding: 0.75rem;
-  background: rgba(192, 57, 43, 0.12);
-  color: #C0392B;
-}
-.auth-status.is-success {
-  padding: 0.75rem;
-  background: rgba(39, 174, 96, 0.14);
-  color: #1E8449;
-}
-
-.loyalty-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 1.15rem;
-}
-
-/* ==========================================================================
-   Contato & Rodapé
-   ========================================================================== */
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 2.5rem;
-  align-items: center;
-}
-
-.contact-list {
-  list-style: none;
-  padding: 0;
-  margin: 1.25rem 0 0;
-  display: grid;
-  gap: 0.65rem;
-  color: var(--text-muted);
-}
-
-.contact-card {
-  background: var(--surface-elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 2rem;
-  box-shadow: var(--shadow-sm);
-}
-.contact-card h3 {
-  margin-top: 0;
-}
-.contact-card p {
-  color: var(--text-muted);
-  margin-bottom: 1.35rem;
-}
-
-.site-footer {
-  border-top: 1px solid var(--border);
-  padding: 1.75rem 0;
-  font-size: 0.88rem;
-  color: var(--text-muted);
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.back-to-top {
-  font-weight: 600;
-  color: var(--accent);
-}
-
-/* ==========================================================================
-   Lightbox & Modal de Produto
-   ========================================================================== */
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 1500;
-  background: rgba(15, 10, 7, 0.88);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-}
-.lightbox.is-open {
-  display: flex;
-}
-.lightbox__close {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-}
-.lightbox__figure {
-  margin: 0;
-  max-width: 900px;
-  text-align: center;
-  color: #FFFDF9;
-}
-.lightbox__figure img {
-  max-height: 78vh;
-  margin: 0 auto 0.75rem;
-  border-radius: var(--radius-md);
-}
-
-.product-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 1600;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-}
-.product-modal.is-open {
-  display: flex;
-}
-.product-modal__backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(15, 10, 7, 0.78);
-  backdrop-filter: blur(5px);
-}
-.product-modal__dialog {
-  position: relative;
-  z-index: 1;
-  width: min(100%, 600px);
-  max-height: 90vh;
-  overflow-y: auto;
-  background: var(--surface-elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-}
-.product-modal__close {
-  position: absolute;
-  top: 0.85rem;
-  right: 0.85rem;
-  z-index: 2;
-}
-.product-modal__media {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  background: var(--surface);
-  overflow: hidden;
-}
-.product-modal__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.product-modal__body {
-  padding: 1.5rem;
-}
-.pm-specs {
-  margin: 0;
-  display: grid;
-  gap: 0.85rem;
-}
-.pm-specs > div {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 0.75rem 1rem;
-}
-.pm-specs dt {
-  font-weight: 700;
-  font-size: 0.85rem;
-  color: var(--accent);
-  margin-bottom: 0.25rem;
-}
-.pm-specs dd {
-  margin: 0;
-  font-size: 0.92rem;
-  color: var(--text);
-}
-
-/* ==========================================================================
-   Menu Flutuante de Acessibilidade
-   ========================================================================== */
-.a11y-fab {
-  position: fixed;
-  right: 12px;
-  bottom: 24px;
-  z-index: 1400;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 2px solid #FFFDF9;
-  background: #4F2D7F;
-  color: #FFFFFF;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  transition: transform var(--transition), background-color var(--transition);
-}
-.a11y-fab:hover {
-  transform: scale(1.08);
-  background: #3B1F63;
-}
-
-.a11y-panel {
-  position: fixed;
-  right: 16px;
-  bottom: 88px;
-  z-index: 1450;
-  width: min(calc(100vw - 32px), 340px);
-  max-height: 78vh;
-  overflow-y: auto;
-  background: var(--surface-elevated);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  display: none;
-}
-.a11y-panel.is-open {
-  display: block;
-}
-.a11y-panel__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 1.25rem;
-  background: #4F2D7F;
-  color: #FFFFFF;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-}
-.a11y-panel__head .icon-btn {
-  background: rgba(255, 255, 255, 0.16);
-  color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.35);
-  width: 34px;
-  height: 34px;
-}
-.a11y-panel__body {
-  padding: 1rem;
-}
-.a11y-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.6rem;
-}
-.a11y-opt {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  padding: 0.85rem 0.5rem;
-  border-radius: var(--radius-md);
-  border: 1.5px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 0.82rem;
-  font-weight: 600;
-  text-align: center;
-  cursor: pointer;
-  transition: border-color var(--transition), background-color var(--transition);
-}
-.a11y-opt:hover {
-  border-color: #4F2D7F;
-}
-.a11y-opt.is-active {
-  background: #4F2D7F;
-  color: #FFFFFF;
-  border-color: #4F2D7F;
-}
-.a11y-opt__icon {
-  font-size: 1.25rem;
-  line-height: 1;
-}
-.a11y-tip {
-  margin: 0.75rem 0 0;
-  padding: 0.65rem 0.8rem;
-  border-radius: var(--radius-sm);
-  background: var(--accent-soft);
-  color: var(--text);
-  font-size: 0.8rem;
-}
-
-/* Modos de Acessibilidade */
-html.a11y-contrast { filter: contrast(1.35); }
-html.a11y-grayscale { filter: grayscale(1); }
-html.a11y-contrast.a11y-grayscale { filter: contrast(1.35) grayscale(1); }
-html.a11y-links a,
-html.a11y-links button {
-  text-decoration: underline !important;
-  outline: 2px dashed var(--accent) !important;
-  outline-offset: 2px;
-}
-html.a11y-spacing * {
-  letter-spacing: 0.08em !important;
-  word-spacing: 0.16em !important;
-  line-height: 1.9 !important;
-}
-html.a11y-dyslexia,
-html.a11y-dyslexia * {
-  font-family: Arial, Verdana, Helvetica, sans-serif !important;
-}
-html.a11y-no-motion *,
-html.a11y-no-motion *::before,
-html.a11y-no-motion *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
-  scroll-behavior: auto !important;
-}
-html.a11y-cursor,
-html.a11y-cursor * {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' stroke='%23fff' stroke-width='1.5' d='M4 2l14 10-6 1.5L9 20z'/%3E%3C/svg%3E") 4 2, auto !important;
-}
-
-/* ==========================================================================
-   Responsividade
-   ========================================================================== */
-@media (max-width: 900px) {
-  .main-nav {
-    display: none;
-  }
-  .nav-toggle {
-    display: grid;
-  }
-  .hero-grid,
-  .story-grid,
-  .auth-grid,
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
-  .highlights-grid,
-  .menu-grid,
-  .gallery-grid,
-  .testimonials-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .highlights-grid,
-  .menu-grid,
-  .gallery-grid,
-  .testimonials-grid {
-    grid-template-columns: 1fr;
-  }
-}
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cofe Break — Cafeteria Artesanal &amp; Padaria</title>
+  <meta
+    name="description"
+    content="Cofe Break: cafés especiais de torra semanal, padaria de fermentação natural e um ambiente acolhedor para a sua pausa."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* ======================================================================
+       VARIÁVEIS E TEMAS
+       ====================================================================== */
+    :root {
+      --bg: #FAF6F0;
+      --surface: #F2EAE0;
+      --surface-elevated: #FFFDF9;
+      --text: #2A1E17;
+      --text-muted: #6B574B;
+      --accent: #8B4513;
+      --accent-hover: #6E340B;
+      --accent-soft: rgba(139, 69, 19, 0.12);
+      --border: rgba(42, 30, 23, 0.12);
+      --border-strong: rgba(42, 30, 23, 0.25);
+      --shadow-sm: 0 4px 14px rgba(42, 30, 23, 0.06);
+      --shadow-lg: 0 18px 40px rgba(42, 30, 23, 0.16);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --transition: 0.22s ease;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #17120F;
+      --surface: #211A15;
+      --surface-elevated: #2A211B;
+      --text: #F7EFE6;
+      --text-muted: #BBA89A;
+      --accent: #D98A4E;
+      --accent-hover: #E89F68;
+      --accent-soft: rgba(217, 138, 78, 0.16);
+      --border: rgba(247, 239, 230, 0.12);
+      --border-strong: rgba(247, 239, 230, 0.26);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--accent); color: #fff; padding: 0.65rem 1rem; z-index: 3000;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+
+    .container { width: min(1140px, calc(100% - 2rem)); margin-inline: auto; }
+
+    /* ======================================================================
+       CABEÇALHO
+       ====================================================================== */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; height: 74px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700;
+    }
+    .main-nav { display: flex; align-items: center; gap: 1.5rem; }
+    .main-nav a {
+      font-size: 0.94rem; font-weight: 500; color: var(--text-muted);
+      transition: color var(--transition);
+    }
+    .main-nav a:hover, .main-nav a[aria-current="location"] { color: var(--accent); }
+
+    .header-actions { display: flex; align-items: center; gap: 0.6rem; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--surface-elevated);
+      color: var(--text); display: grid; place-items: center; cursor: pointer;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .icon-btn:hover { border-color: var(--accent); }
+    .nav-toggle { display: none; }
+
+    .mobile-nav {
+      display: flex; flex-direction: column; gap: 0.75rem;
+      padding: 1rem 1.5rem 1.25rem;
+      border-top: 1px solid var(--border); background: var(--surface-elevated);
+    }
+    .mobile-nav[hidden] { display: none; }
+    .mobile-nav a { font-weight: 600; padding: 0.35rem 0; }
+
+    /* ======================================================================
+       BOTÕES E TIPOGRAFIA
+       ====================================================================== */
+    .eyebrow {
+      margin: 0 0 0.5rem; font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.8rem 1.45rem; border-radius: 999px; font-weight: 600; font-size: 0.94rem;
+      cursor: pointer; border: 1.5px solid transparent;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn--primary { background: var(--accent); color: #FFFDF9; }
+    .btn--primary:hover { background: var(--accent-hover); }
+    .btn--secondary { background: transparent; color: var(--text); border-color: var(--border-strong); }
+    .btn--secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .btn--sm { padding: 0.5rem 1rem; font-size: 0.85rem; }
+
+    /* ======================================================================
+       HERO INTERATIVO (PARALLAX + PARTÍCULAS + BRILHO)
+       ====================================================================== */
+    .hero {
+      position: relative; min-height: 78vh; display: flex; align-items: center;
+      overflow: hidden; padding: 5rem 0; color: #FFFDF9;
+    }
+    .hero__media {
+      position: absolute; inset: 0; z-index: 0; overflow: hidden;
+    }
+    .hero__img {
+      width: 100%; height: 100%; object-fit: cover;
+      transform: scale(1.08); will-change: transform;
+    }
+    .hero__overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(110deg, rgba(20, 13, 9, 0.86) 0%, rgba(20, 13, 9, 0.62) 55%, rgba(20, 13, 9, 0.45) 100%);
+    }
+    .hero__canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+    }
+    .hero__glow {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(380px circle at var(--mx, -999px) var(--my, -999px), rgba(244, 198, 128, 0.16), transparent 65%);
+    }
+    .hero__content { position: relative; z-index: 1; max-width: 650px; }
+    .hero__content .eyebrow { color: #F4C680; }
+    .hero__title {
+      margin: 0 0 1.1rem; font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 5vw, 4.1rem); line-height: 1.06; font-weight: 700;
+    }
+    .hero__desc {
+      margin: 0 0 1.85rem; font-size: 1.06rem; color: rgba(255, 253, 249, 0.88); max-width: 52ch;
+    }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 2.25rem; }
+    .hero .btn--secondary { color: #FFFDF9; border-color: rgba(255, 253, 249, 0.45); }
+    .hero .btn--secondary:hover { border-color: #F4C680; color: #F4C680; }
+    .hero__stats {
+      list-style: none; padding: 1.25rem 0 0; margin: 0;
+      border-top: 1px solid rgba(255, 253, 249, 0.22);
+      display: flex; flex-wrap: wrap; gap: 2.25rem;
+    }
+    .hero__stats li { display: flex; flex-direction: column; }
+    .hero__stats strong {
+      font-family: var(--font-serif); font-size: 1.7rem; line-height: 1.1; color: #F4C680;
+    }
+    .hero__stats span { font-size: 0.84rem; color: rgba(255, 253, 249, 0.82); }
+
+    /* ======================================================================
+       SEÇÕES E DIFERENCIAIS
+       ====================================================================== */
+    .section { padding: 4.5rem 0; }
+    .section--alt { background: var(--surface); }
+    .section__head { text-align: center; max-width: 640px; margin: 0 auto 2.5rem; }
+    .section__title {
+      margin: 0 0 0.65rem; font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.2vw, 2.75rem); line-height: 1.15;
+    }
+    .section__desc { margin: 0; color: var(--text-muted); }
+
+    .highlights-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .highlight-item {
+      background: var(--surface-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.75rem; box-shadow: var(--shadow-sm);
+    }
+    .highlight-item__icon { font-size: 1.75rem; display: inline-block; margin-bottom: 0.75rem; }
+    .highlight-item__title { margin: 0 0 0.4rem; font-size: 1.1rem; }
+    .highlight-item__desc { margin: 0; color: var(--text-muted); font-size: 0.93rem; }
+
+    /* ======================================================================
+       CARDÁPIO
+       ====================================================================== */
+    .menu-tabs {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 0.65rem; margin-bottom: 2.25rem;
+    }
+    .menu-tab {
+      padding: 0.65rem 1.25rem; border-radius: 999px;
+      border: 1.5px solid var(--border); background: var(--surface-elevated);
+      color: var(--text); font-weight: 600; font-size: 0.9rem; cursor: pointer;
+      transition: all var(--transition);
+    }
+    .menu-tab:hover { border-color: var(--accent); }
+    .menu-tab[aria-selected="true"] {
+      background: var(--accent); color: #FFFDF9; border-color: var(--accent);
+    }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .menu-card {
+      background: var(--surface-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-md); overflow: hidden;
+      display: flex; flex-direction: column; box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .menu-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .menu-card__media {
+      position: relative; aspect-ratio: 16 / 10; background: var(--surface); overflow: hidden;
+    }
+    .menu-card__media img { width: 100%; height: 100%; object-fit: cover; }
+    .menu-card__tag {
+      position: absolute; top: 0.75rem; left: 0.75rem;
+      background: rgba(23, 18, 15, 0.8); color: #FFFDF9;
+      font-size: 0.74rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 999px;
+    }
+    .menu-card__body { padding: 1.25rem; display: flex; flex-direction: column; flex: 1; }
+    .menu-card__top {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 0.75rem; margin-bottom: 0.5rem;
+    }
+    .menu-card__title { margin: 0; font-size: 1.08rem; font-weight: 700; }
+    .menu-card__price { font-weight: 700; color: var(--accent); white-space: nowrap; }
+    .menu-card__desc { margin: 0 0 1rem; font-size: 0.9rem; color: var(--text-muted); }
+    .menu-card__details-btn {
+      margin-top: auto; padding: 0.7rem 0 0; border: none; border-top: 1px solid var(--border);
+      background: transparent; color: var(--accent); font-weight: 600; font-size: 0.88rem;
+      text-align: left; cursor: pointer; display: inline-flex; align-items: center;
+      justify-content: space-between; width: 100%;
+    }
+    .menu-card__details-btn:hover { color: var(--accent-hover); text-decoration: underline; }
+
+    /* ======================================================================
+       GALERIA, DEPOIMENTOS E HISTÓRIA
+       ====================================================================== */
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .gallery-item {
+      position: relative; border-radius: var(--radius-md); overflow: hidden;
+      aspect-ratio: 4 / 3; cursor: pointer; border: 1px solid var(--border);
+      background: var(--surface-elevated); padding: 0;
+    }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-item__caption {
+      position: absolute; inset: auto 0 0 0; padding: 0.65rem 0.85rem;
+      background: linear-gradient(transparent, rgba(15, 10, 7, 0.85));
+      color: #FFFDF9; font-size: 0.8rem; text-align: left;
+    }
+
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .testimonial-card {
+      background: var(--surface-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.6rem; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;
+    }
+    .testimonial-card__stars { color: #D98A4E; margin-bottom: 0.5rem; letter-spacing: 2px; }
+    .testimonial-card__quote { margin: 0; font-size: 0.95rem; }
+    .testimonial-card__author { display: flex; align-items: center; gap: 0.75rem; }
+    .testimonial-card__avatar {
+      width: 40px; height: 40px; border-radius: 50%; background: var(--accent-soft);
+      color: var(--accent); font-weight: 700; display: grid; place-items: center; font-size: 0.85rem;
+    }
+    .testimonial-card__name { display: block; font-weight: 700; font-size: 0.92rem; }
+    .testimonial-card__role { display: block; font-size: 0.8rem; color: var(--text-muted); }
+
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem; }
+    .story__media { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 4 / 3; }
+    .story__media img { width: 100%; height: 100%; object-fit: cover; }
+    .story__content p { color: var(--text-muted); }
+
+    /* ======================================================================
+       CLUBE (LOGIN / CADASTRO / RECUPERAÇÃO)
+       ====================================================================== */
+    .auth-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 3rem; }
+    .benefits-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.75rem; font-weight: 500; }
+    .auth-card {
+      background: var(--surface-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-sm);
+    }
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+      padding: 0.3rem; background: var(--surface); border-radius: 999px; margin-bottom: 1.5rem;
+    }
+    .auth-tab {
+      border: none; background: transparent; color: var(--text-muted);
+      font-weight: 600; padding: 0.6rem; border-radius: 999px; cursor: pointer;
+    }
+    .auth-tab[aria-selected="true"] {
+      background: var(--surface-elevated); color: var(--text); box-shadow: var(--shadow-sm);
+    }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .form-input {
+      width: 100%; padding: 0.75rem 0.95rem; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong); background: var(--bg); color: var(--text); outline: none;
+    }
+    .form-input:focus { border-color: var(--accent); }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .input-wrap .form-input { padding-right: 4.5rem; }
+    .toggle-pass {
+      position: absolute; right: 0.65rem; border: none; background: transparent;
+      color: var(--accent); font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .form-error { margin: 0.3rem 0 0; font-size: 0.8rem; color: #C0392B; min-height: 1em; }
+    .form-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.75rem; margin-bottom: 1.25rem; font-size: 0.88rem;
+    }
+    .checkbox-label { display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; }
+    .link-btn {
+      border: none; background: transparent; color: var(--accent);
+      font-weight: 600; font-size: 0.875rem; cursor: pointer; padding: 0.2rem;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    .auth-status { margin-top: 1rem; font-size: 0.88rem; font-weight: 600; border-radius: var(--radius-sm); }
+    .auth-status.is-error { padding: 0.75rem; background: rgba(192, 57, 43, 0.14); color: #C0392B; }
+    .auth-status.is-success { padding: 0.75rem; background: rgba(39, 174, 96, 0.14); color: #1E8449; }
+
+    .loyalty-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.15rem;
+    }
+    .stamps-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin: 0.85rem 0;
+    }
+    .stamp {
+      aspect-ratio: 1; border-radius: 50%; border: 1.5px dashed var(--border-strong);
+      display: grid; place-items: center; font-weight: 700; font-size: 0.85rem; color: var(--text-muted);
+    }
+    .stamp.is-filled {
+      background: var(--accent); color: #FFFDF9; border-style: solid; border-color: var(--accent);
+    }
+
+    /* ======================================================================
+       CONTATO E RODAPÉ
+       ====================================================================== */
+    .contact-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.5rem; align-items: center; }
+    .contact-list { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 0.65rem; color: var(--text-muted); }
+    .contact-card {
+      background: var(--surface-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-sm);
+    }
+    .contact-card h3 { margin-top: 0; }
+    .contact-card p { color: var(--text-muted); margin-bottom: 1.35rem; }
+
+    .site-footer { border-top: 1px solid var(--border); padding: 1.75rem 0; font-size: 0.88rem; color: var(--text-muted); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .back-to-top { font-weight: 600; color: var(--accent); }
+
+    /* ======================================================================
+       MODAIS (LIGHTBOX + DETALHES DO PRODUTO)
+       ====================================================================== */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 1500; background: rgba(15, 10, 7, 0.9);
+      display: none; align-items: center; justify-content: center; padding: 1.5rem;
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox__close { position: absolute; top: 1.25rem; right: 1.25rem; }
+    .lightbox__nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px; font-size: 1.2rem;
+    }
+    .lightbox__prev { left: 1rem; }
+    .lightbox__next { right: 1rem; }
+    .lightbox__figure { margin: 0; max-width: 880px; text-align: center; color: #FFFDF9; }
+    .lightbox__figure img { max-height: 76vh; margin: 0 auto 0.75rem; border-radius: var(--radius-md); }
+
+    .product-modal {
+      position: fixed; inset: 0; z-index: 1600; display: none;
+      align-items: center; justify-content: center; padding: 1rem;
+    }
+    .product-modal.is-open { display: flex; }
+    .product-modal__backdrop {
+      position: absolute; inset: 0; background: rgba(15, 10, 7, 0.78); backdrop-filter: blur(5px);
+    }
+    .product-modal__dialog {
+      position: relative; z-index: 1; width: min(100%, 600px); max-height: 90vh;
+      overflow-y: auto; background: var(--surface-elevated);
+      border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+    }
+    .product-modal__close { position: absolute; top: 0.85rem; right: 0.85rem; z-index: 2; }
+    .product-modal__media { position: relative; aspect-ratio: 16 / 9; background: var(--surface); overflow: hidden; }
+    .product-modal__media img { width: 100%; height: 100%; object-fit: cover; }
+    .product-modal__body { padding: 1.5rem; }
+    .pm-specs { margin: 0; display: grid; gap: 0.8rem; }
+    .pm-specs > div {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.75rem 1rem;
+    }
+    .pm-specs dt { font-weight: 700; font-size: 0.85rem; color: var(--accent); margin-bottom: 0.25rem; }
+    .pm-specs dd { margin: 0; font-size: 0.92rem; color: var(--text); }
+
+    /* ======================================================================
+       MENU FLUTUANTE DE ACESSIBILIDADE
+       ====================================================================== */
+    .a11y-fab {
+      position: fixed; right: 12px; bottom: 24px; z-index: 1400;
+      width: 52px; height: 52px; border-radius: 50%; border: 2px solid #FFFDF9;
+      background: #4F2D7F; color: #FFFFFF; display: grid; place-items: center;
+      cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform var(--transition), background-color var(--transition);
+    }
+    .a11y-fab:hover { transform: scale(1.08); background: #3B1F63; }
+
+    .a11y-panel {
+      position: fixed; right: 16px; bottom: 88px; z-index: 1450;
+      width: min(calc(100vw - 32px), 340px); max-height: 78vh; overflow-y: auto;
+      background: var(--surface-elevated); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); display: none;
+    }
+    .a11y-panel.is-open { display: block; }
+    .a11y-panel__head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 1.25rem; background: #4F2D7F; color: #FFFFFF;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+    .a11y-panel__head .icon-btn {
+      background: rgba(255, 255, 255, 0.16); color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.35); width: 34px; height: 34px;
+    }
+    .a11y-panel__body { padding: 1rem; }
+    .a11y-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+    .a11y-opt {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.35rem; padding: 0.85rem 0.5rem; border-radius: var(--radius-md);
+      border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 0.82rem; font-weight: 600; text-align: center; cursor: pointer;
+    }
+    .a11y-opt:hover { border-color: #4F2D7F; }
+    .a11y-opt.is-active { background: #4F2D7F; color: #FFFFFF; border-color: #4F2D7F; }
+    .a11y-opt__icon { font-size: 1.25rem; line-height: 1; }
+    .a11y-tip {
+      margin: 0.75rem 0 0; padding: 0.65rem 0.8rem; border-radius: var(--radius-sm);
+      background: var(--accent-soft); color: var(--text); font-size: 0.8rem;
+    }
+
+    html.a11y-contrast { filter: contrast(1.35); }
+    html.a11y-grayscale { filter: grayscale(1); }
+    html.a11y-contrast.a11y-grayscale { filter: contrast(1.35) grayscale(1); }
+    html.a11y-links a, html.a11y-links button {
+      text-decoration: underline !important; outline: 2px dashed var(--accent) !important; outline-offset: 2px;
+    }
+    html.a11y-spacing * { letter-spacing: 0.08em !important; word-spacing: 0.16em !important; line-height: 1.9 !important; }
+    html.a11y-dyslexia, html.a11y-dyslexia * { font-family: Arial, Verdana, Helvetica, sans-serif !important; }
+    html.a11y-no-motion *, html.a11y-no-motion *::before, html.a11y-no-motion *::after {
+      animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+    }
+    html.a11y-cursor, html.a11y-cursor * {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' stroke='%23fff' stroke-width='1.5' d='M4 2l14 10-6 1.5L9 20z'/%3E%3C/svg%3E") 4 2, auto !important;
+    }
+
+    /* ======================================================================
+       RESPONSIVIDADE
+       ====================================================================== */
+    @media (max-width: 900px) {
+      .main-nav { display: none; }
+      .nav-toggle { display: grid; }
+      .story-grid, .auth-grid, .contact-grid { grid-template-columns: 1fr; }
+      .highlights-grid, .menu-grid, .gallery-grid, .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .highlights-grid, .menu-grid, .gallery-grid, .testimonials-grid { grid-template-columns: 1fr; }
+      .header-club-link { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <!-- Cabeçalho -->
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Cofe Break - Página inicial">
+        <span aria-hidden="true">☕</span>
+        <span>Cofe Break</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#galeria">Ambiente</a>
+        <a href="#historia">Nossa história</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <a id="header-club-btn" href="#clube" class="btn btn--primary btn--sm header-club-link">Clube / Entrar</a>
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Ativar modo escuro" aria-pressed="false">🌙</button>
+        <button id="nav-toggle" type="button" class="icon-btn nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav">☰</button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Navegação mobile" hidden>
+      <a href="#inicio">Início</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#galeria">Ambiente</a>
+      <a href="#historia">Nossa história</a>
+      <a href="#clube">Clube / Entrar</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- Hero Interativo -->
+    <section id="inicio" class="hero" aria-label="Boas-vindas à Cofe Break">
+      <div class="hero__media" aria-hidden="true">
+        <img
+          class="hero__img"
+          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80"
+          alt=""
+          fetchpriority="high"
+        />
+        <div class="hero__overlay"></div>
+        <canvas id="hero-canvas" class="hero__canvas"></canvas>
+        <div id="hero-glow" class="hero__glow"></div>
+      </div>
+
+      <div class="container hero__content">
+        <p class="eyebrow">Cafeteria artesanal &amp; padaria</p>
+        <h1 class="hero__title">Sua pausa com café fresco, pão quente e calma.</h1>
+        <p class="hero__desc">
+          Grãos 100% arábica de torra semanal, métodos coados na hora e fornadas artesanais
+          saídas do forno todos os dias.
+        </p>
+        <div class="hero__actions">
+          <a href="#cardapio" class="btn btn--primary">Ver cardápio</a>
+          <a href="#clube" class="btn btn--secondary">Entrar no Clube</a>
+        </div>
+        <ul class="hero__stats" aria-label="Destaques da cafeteria">
+          <li><strong>100%</strong><span>Grãos Arábica</span></li>
+          <li><strong>48h</strong><span>Fermentação natural</span></li>
+          <li><strong>Wi-Fi</strong><span>Tomadas em todas as mesas</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section class="section section--alt" aria-label="Nossos diferenciais">
+      <div class="container highlights-grid">
+        <article class="highlight-item">
+          <span class="highlight-item__icon" aria-hidden="true">🌱</span>
+          <h2 class="highlight-item__title">Origem rastreada</h2>
+          <p class="highlight-item__desc">Parceria direta com pequenos produtores do Sul de Minas e Caparaó.</p>
+        </article>
+        <article class="highlight-item">
+          <span class="highlight-item__icon" aria-hidden="true">🥐</span>
+          <h2 class="highlight-item__title">Fornada do dia</h2>
+          <p class="highlight-item__desc">Bolos, quiches e folhados preparados diariamente em nossa cozinha.</p>
+        </article>
+        <article class="highlight-item">
+          <span class="highlight-item__icon" aria-hidden="true">💻</span>
+          <h2 class="highlight-item__title">Espaço para criar</h2>
+          <p class="highlight-item__desc">Ambiente iluminado, música suave e internet rápida para trabalhar sem pressa.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Cardápio -->
+    <section id="cardapio" class="section">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Sabores da casa</p>
+          <h2 class="section__title">Nosso Cardápio</h2>
+          <p class="section__desc">
+            Escolha uma categoria abaixo e clique em qualquer item para ver ingredientes, alérgenos e preparo.
+          </p>
+        </div>
+
+        <div id="menu-tabs" class="menu-tabs" role="tablist" aria-label="Categorias do cardápio"></div>
+        <div id="menu-panel" class="menu-grid" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Galeria -->
+    <section id="galeria" class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Por dentro do Cofe Break</p>
+          <h2 class="section__title">Nosso Ambiente</h2>
+          <p class="section__desc">
+            Um refúgio acolhedor pensado nos mínimos detalhes para o seu café da manhã ou pausa da tarde.
+          </p>
+        </div>
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="section" aria-label="Depoimentos de clientes">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Quem frequenta recomenda</p>
+          <h2 class="section__title">O que dizem por aqui</h2>
+        </div>
+        <div id="testimonials-grid" class="testimonials-grid"></div>
+      </div>
+    </section>
+
+    <!-- Nossa História -->
+    <section id="historia" class="section section--alt">
+      <div class="container story-grid">
+        <div class="story__media">
+          <img
+            src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80"
+            alt="Interior aconchegante da cafeteria Cofe Break"
+            loading="lazy"
+          />
+        </div>
+        <div class="story__content">
+          <p class="eyebrow">Desde 2021</p>
+          <h2 class="section__title">Feito para desacelerar</h2>
+          <p>
+            O Cofe Break nasceu da vontade de transformar o cafezinho apressado do dia a dia em um
+            momento de prazer genuíno. Cada grão é moído na hora e cada receita da nossa cozinha leva
+            ingredientes frescos e tempo de verdade.
+          </p>
+          <p>
+            Seja para uma reunião tranquila, leitura ou conversa com amigos, nossa mesa está sempre pronta.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clube Cofe Break -->
+    <section id="clube" class="section">
+      <div class="container auth-grid">
+        <div class="auth-intro">
+          <p class="eyebrow">Programa de fidelidade</p>
+          <h2 class="section__title">Clube Cofe Break</h2>
+          <p class="section__desc">
+            Crie sua conta gratuita para acumular selos digitais, acompanhar benefícios e ganhar cafés especiais.
+          </p>
+          <ul class="benefits-list">
+            <li>☕ A cada 9 cafés, o 10º é por nossa conta</li>
+            <li>🎂 Fatia de bolo cortesia no mês do seu aniversário</li>
+            <li>✨ Acesso antecipado aos microlotes sazonais</li>
+          </ul>
+        </div>
+
+        <div class="auth-card">
+          <!-- Área logada -->
+          <div id="member-area" hidden>
+            <p class="eyebrow">Bem-vindo(a) de volta</p>
+            <h3 id="member-name" class="section__title" style="font-size: 1.55rem;"></h3>
+            <p id="member-email" class="highlight-item__desc" style="margin-bottom: 1.25rem;"></p>
+
+            <div class="loyalty-box">
+              <strong>Cartão Fidelidade</strong>
+              <div id="stamps-grid" class="stamps-grid"></div>
+              <p id="stamps-counter" class="highlight-item__desc"></p>
+              <button id="add-stamp-btn" type="button" class="btn btn--secondary btn--sm" style="margin-top: 0.75rem;">
+                + Registrar visita de hoje
+              </button>
+            </div>
+
+            <button id="logout-btn" type="button" class="btn btn--primary" style="width: 100%; margin-top: 1.25rem;">
+              Sair da conta
+            </button>
+          </div>
+
+          <!-- Login / Cadastro / Recuperação -->
+          <div id="auth-forms-wrap">
+            <div class="auth-tabs" role="tablist" aria-label="Acesso ao Clube">
+              <button id="auth-tab-login" type="button" class="auth-tab" role="tab" aria-selected="true">Entrar</button>
+              <button id="auth-tab-register" type="button" class="auth-tab" role="tab" aria-selected="false">Criar conta</button>
+            </div>
+
+            <!-- Login -->
+            <form id="login-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="login-email">E-mail</label>
+                <input id="login-email" class="form-input" type="email" autocomplete="email" placeholder="voce@exemplo.com" required />
+                <p id="login-email-err" class="form-error" aria-live="polite"></p>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="login-password">Senha</label>
+                <div class="input-wrap">
+                  <input id="login-password" class="form-input" type="password" autocomplete="current-password" placeholder="Sua senha" required />
+                  <button type="button" class="toggle-pass" data-target="login-password" aria-pressed="false">Mostrar</button>
+                </div>
+                <p id="login-password-err" class="form-error" aria-live="polite"></p>
+              </div>
+              <div class="form-row">
+                <label class="checkbox-label">
+                  <input id="login-remember" type="checkbox" checked />
+                  <span>Manter conectado</span>
+                </label>
+                <button id="forgot-pass-btn" type="button" class="link-btn">Esqueci minha senha</button>
+              </div>
+              <button type="submit" class="btn btn--primary" style="width: 100%;">Entrar no Clube</button>
+            </form>
+
+            <!-- Cadastro -->
+            <form id="register-form" hidden novalidate>
+              <div class="form-group">
+                <label class="form-label" for="reg-name">Nome completo</label>
+                <input id="reg-name" class="form-input" type="text" autocomplete="name" placeholder="Seu nome" required />
+                <p id="reg-name-err" class="form-error" aria-live="polite"></p>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-email">E-mail</label>
+                <input id="reg-email" class="form-input" type="email" autocomplete="email" placeholder="voce@exemplo.com" required />
+                <p id="reg-email-err" class="form-error" aria-live="polite"></p>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-password">Senha (mín. 6 caracteres)</label>
+                <div class="input-wrap">
+                  <input id="reg-password" class="form-input" type="password" autocomplete="new-password" placeholder="Crie uma senha" required />
+                  <button type="button" class="toggle-pass" data-target="reg-password" aria-pressed="false">Mostrar</button>
+                </div>
+                <p id="reg-password-err" class="form-error" aria-live="polite"></p>
+              </div>
+              <button type="submit" class="btn btn--primary" style="width: 100%;">Criar minha conta</button>
+            </form>
+
+            <!-- Recuperação de Senha -->
+            <form id="recover-form" hidden novalidate>
+              <p class="highlight-item__desc" style="margin-bottom: 1rem;">
+                Informe o e-mail da sua conta e escolha uma nova senha de acesso.
+              </p>
+              <div class="form-group">
+                <label class="form-label" for="rec-email">E-mail cadastrado</label>
+                <input id="rec-email" class="form-input" type="email" autocomplete="email" placeholder="voce@exemplo.com" required />
+                <p id="rec-email-err" class="form-error" aria-live="polite"></p>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="rec-password">Nova senha (mín. 6 caracteres)</label>
+                <div class="input-wrap">
+                  <input id="rec-password" class="form-input" type="password" autocomplete="new-password" placeholder="Digite a nova senha" required />
+                  <button type="button" class="toggle-pass" data-target="rec-password" aria-pressed="false">Mostrar</button>
+                </div>
+                <p id="rec-password-err" class="form-error" aria-live="polite"></p>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="rec-password-confirm">Confirmar nova senha</label>
+                <input id="rec-password-confirm" class="form-input" type="password" autocomplete="new-password" placeholder="Repita a nova senha" required />
+                <p id="rec-password-confirm-err" class="form-error" aria-live="polite"></p>
+              </div>
+              <button type="submit" class="btn btn--primary" style="width: 100%; margin-bottom: 0.75rem;">Redefinir senha</button>
+              <button id="back-to-login-btn" type="button" class="btn btn--secondary" style="width: 100%;">← Voltar para o login</button>
+            </form>
+
+            <div id="auth-status" class="auth-status" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="section section--alt">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">Venha tomar um café</p>
+          <h2 class="section__title">Horários &amp; Endereço</h2>
+          <ul class="contact-list">
+            <li><strong>Endereço:</strong> Rua das Acácias, 240 — Centro</li>
+            <li><strong>Segunda a Sexta:</strong> 07h30 às 20h00</li>
+            <li><strong>Sábados e Domingos:</strong> 08h30 às 18h30</li>
+            <li><strong>Telefone / WhatsApp:</strong> (11) 99999-0000</li>
+          </ul>
+        </div>
+        <div class="contact-card">
+          <h3>Encomendas &amp; Eventos</h3>
+          <p>
+            Quer levar nossos quiches, bolos ou coffee break artesanal para a sua empresa?
+            Fale com a nossa equipe e montamos um cardápio sob medida.
+          </p>
+          <a href="mailto:contato@cofebreak.com.br" class="btn btn--primary">Enviar e-mail</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="current-year"></span> Cofe Break. Todos os direitos reservados.</p>
+      <a href="#inicio" class="back-to-top">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox da Galeria -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visualização da foto">
+    <button id="lightbox-close" type="button" class="icon-btn lightbox__close" aria-label="Fechar foto">✕</button>
+    <button id="lightbox-prev" type="button" class="icon-btn lightbox__nav lightbox__prev" aria-label="Foto anterior">‹</button>
+    <figure class="lightbox__figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button id="lightbox-next" type="button" class="icon-btn lightbox__nav lightbox__next" aria-label="Próxima foto">›</button>
+  </div>
+
+  <!-- Modal de Detalhes do Produto -->
+  <div id="product-modal" class="product-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pm-title">
+    <div class="product-modal__backdrop"></div>
+    <div class="product-modal__dialog">
+      <button id="pm-close" type="button" class="icon-btn product-modal__close" aria-label="Fechar detalhes">✕</button>
+      <div class="product-modal__media">
+        <img id="pm-img" src="" alt="" />
+        <span id="pm-tag" class="menu-card__tag"></span>
+      </div>
+      <div class="product-modal__body">
+        <div class="menu-card__top">
+          <h3 id="pm-title" class="section__title" style="font-size: 1.65rem; margin: 0;"></h3>
+          <span id="pm-price" class="menu-card__price" style="font-size: 1.25rem;"></span>
+        </div>
+        <p id="pm-desc" class="menu-card__desc" style="margin: 0.65rem 0 1.25rem;"></p>
+        <dl class="pm-specs">
+          <div><dt>🍽️ Porção</dt><dd id="pm-portion"></dd></div>
+          <div><dt>🧾 Ingredientes</dt><dd id="pm-ingredients"></dd></div>
+          <div><dt>⚠️ Alérgenos e restrições</dt><dd id="pm-allergens"></dd></div>
+          <div><dt>👨‍🍳 Modo de preparo</dt><dd id="pm-prep"></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <!-- Widget Flutuante de Acessibilidade -->
+  <button id="a11y-fab" type="button" class="a11y-fab" aria-label="Abrir menu de acessibilidade" aria-expanded="false" aria-controls="a11y-panel" title="Menu de Acessibilidade">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <circle cx="12" cy="4.5" r="2" />
+      <path d="M5 8.5h14M12 8.5v5m0 0-3 6m3-6 3 6" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <aside id="a11y-panel" class="a11y-panel" role="dialog" aria-label="Menu de Acessibilidade" aria-hidden="true">
+    <div class="a11y-panel__head">
+      <strong>Menu de Acessibilidade</strong>
+      <button id="a11y-close" type="button" class="icon-btn" aria-label="Fechar menu de acessibilidade">✕</button>
+    </div>
+    <div class="a11y-panel__body">
+      <div class="a11y-grid">
+        <button type="button" class="a11y-opt" data-a11y="tts"><span class="a11y-opt__icon">🔊</span><span>Ler em Voz Alta</span></button>
+        <button type="button" class="a11y-opt" data-a11y="font-up"><span class="a11y-opt__icon">A+</span><span>Texto Maior</span></button>
+        <button type="button" class="a11y-opt" data-a11y="font-down"><span class="a11y-opt__icon">A-</span><span>Texto Menor</span></button>
+        <button type="button" class="a11y-opt" data-a11y="contrast"><span class="a11y-opt__icon">◐</span><span>Alto Contraste</span></button>
+        <button type="button" class="a11y-opt" data-a11y="links"><span class="a11y-opt__icon">🔗</span><span>Destacar Links</span></button>
+        <button type="button" class="a11y-opt" data-a11y="spacing"><span class="a11y-opt__icon">↔</span><span>Espaçamento</span></button>
+        <button type="button" class="a11y-opt" data-a11y="dyslexia"><span class="a11y-opt__icon">Aa</span><span>Fonte Dislexia</span></button>
+        <button type="button" class="a11y-opt" data-a11y="grayscale"><span class="a11y-opt__icon">🎨</span><span>Escala de Cinza</span></button>
+        <button type="button" class="a11y-opt" data-a11y="no-motion"><span class="a11y-opt__icon">⏸</span><span>Pausar Animações</span></button>
+        <button type="button" class="a11y-opt" data-a11y="cursor"><span class="a11y-opt__icon">🖱️</span><span>Cursor Grande</span></button>
+      </div>
+      <p id="a11y-tts-tip" class="a11y-tip" hidden>
+        Modo leitura ativo: clique em qualquer texto do site para ouvir, ou clique em "Ler em Voz Alta" novamente para parar.
+      </p>
+      <button id="a11y-reset" type="button" class="btn btn--secondary" style="width: 100%; margin-top: 0.75rem;">↺ Redefinir tudo</button>
+    </div>
+  </aside>
+
+  <!-- VLibras Oficial -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    if (window.VLibras) new window.VLibras.Widget("https://vlibras.gov.br/app");
+  </script>
+
+  <!-- Script Completo Integrado -->
+  <script>
+    (() => {
+      "use strict";
+
+      const FALLBACK_IMG =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+            <rect width="800" height="600" fill="#E9D5BC"/>
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle"
+                  font-family="Georgia,serif" font-size="34" fill="#5C4433">Cofe Break</text>
+          </svg>`
+        );
+
+      const DATA = {
+        categories: [
+          { id: "quentes", label: "Cafés quentes" },
+          { id: "gelados", label: "Cafés gelados" },
+          { id: "doces", label: "Doces e bolos" },
+          { id: "salgados", label: "Salgados" }
+        ],
+        menu: {
+          quentes: [
+            {
+              name: "Espresso da Casa",
+              price: "R$ 9,00",
+              tag: "Torra média",
+              desc: "Extração encorpada de grãos 100% arábica com notas de chocolate amargo e castanha.",
+              img: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=720&q=80",
+              alt: "Xícara de café espresso artesanal com crema dourada",
+              details: {
+                portion: "50 ml",
+                ingredients: "Grãos 100% Arábica (Sul de Minas, torra média artesanal) e água filtrada.",
+                allergens: "Não contém glúten. Não contém lactose. Vegano.",
+                prep: "Moído na hora e extraído sob pressão de 9 bar por 28 segundos para crema aveludada."
+              }
+            },
+            {
+              name: "Cappuccino Cremoso",
+              price: "R$ 15,00",
+              tag: "Mais pedido",
+              desc: "Espresso duplo, leite vaporizado aveludado e um toque sutil de cacau brasileiro.",
+              img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=720&q=80",
+              alt: "Cappuccino artesanal com latte art em folha",
+              details: {
+                portion: "220 ml",
+                ingredients: "Espresso duplo 100% arábica, leite integral vaporizado e cacau 100% polvilhado.",
+                allergens: "Contém leite (opção vegetal de aveia ou amêndoas disponível). Não contém glúten.",
+                prep: "Leite vaporizado a 65 °C para doçura natural sem açúcar adicionado, finalizado com latte art."
+              }
+            },
+            {
+              name: "Coado na Hora (V60)",
+              price: "R$ 14,00",
+              tag: "Grão especial",
+              desc: "Passado na mesa em método V60, destacando doçura natural e acidez cítrica equilibrada.",
+              img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=720&q=80",
+              alt: "Café coado artesanal servido em xícara sobre mesa de madeira",
+              details: {
+                portion: "250 ml",
+                ingredients: "Microlote especial 100% Arábica (Caparaó - ES, torra média clara) e água mineral a 92 °C.",
+                allergens: "Não contém glúten. Não contém lactose. Vegano.",
+                prep: "Filtragem manual em cone V60 com pré-infusão de 40 segundos para máxima clareza aromática."
+              }
+            }
+          ],
+          gelados: [
+            {
+              name: "Cold Brew 18h",
+              price: "R$ 16,00",
+              tag: "Refrescante",
+              desc: "Infusão lenta a frio por 18 horas, resultando em uma bebida suave, doce e marcante.",
+              img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=720&q=80",
+              alt: "Copo alto de café cold brew com gelo",
+              details: {
+                portion: "300 ml",
+                ingredients: "Café especial em moagem grossa, água filtrada e cubos de gelo cristalino.",
+                allergens: "Não contém glúten. Não contém lactose. Vegano e sem açúcar.",
+                prep: "Extração a frio durante 18 horas, reduzindo em até 60% a acidez natural do café."
+              }
+            },
+            {
+              name: "Iced Caramel Latte",
+              price: "R$ 18,00",
+              tag: "Clássico",
+              desc: "Espresso fresco sobre gelo, leite cremoso e calda artesanal de caramelo salgado.",
+              img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=720&q=80",
+              alt: "Café gelado com leite e calda de caramelo",
+              details: {
+                portion: "300 ml",
+                ingredients: "Espresso da casa, leite gelado, gelo e calda artesanal de caramelo com flor de sal.",
+                allergens: "Contém leite (pode ser feito com leite vegetal). Não contém glúten.",
+                prep: "Montado em camadas no copo gelado para equilibrar o amargor do café com o caramelo."
+              }
+            },
+            {
+              name: "Espresso Tônica Cítrica",
+              price: "R$ 17,00",
+              tag: "Autoral",
+              desc: "Dose de espresso especial sobre água tônica gelada e fatia de laranja Bahia.",
+              img: "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=720&q=80",
+              alt: "Drink gelado de espresso tônica com fatia de laranja",
+              details: {
+                portion: "300 ml",
+                ingredients: "Espresso 100% arábica, água tônica artesanal, gelo e fatia fresca de laranja Bahia.",
+                allergens: "Não contém glúten. Não contém lactose. Vegano.",
+                prep: "Servido bem gelado com o espresso despejado lentamente para criar efeito degradê."
+              }
+            }
+          ],
+          doces: [
+            {
+              name: "Bolo de Cenoura com Brigadeiro",
+              price: "R$ 15,00",
+              tag: "Fornada do dia",
+              desc: "Massa fofinha feita na casa com cobertura generosa de brigadeiro meio amargo.",
+              img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=720&q=80",
+              alt: "Fatia de bolo artesanal com cobertura cremosa de chocolate",
+              details: {
+                portion: "Fatia de 140 g",
+                ingredients: "Cenoura fresca, farinha de trigo, ovos caipiras, açúcar, óleo vegetal, leite condensado e chocolate 50% cacau.",
+                allergens: "Contém glúten, ovos e leite.",
+                prep: "Assado diariamente pela manhã e finalizado com brigadeiro cremoso de panela."
+              }
+            },
+            {
+              name: "Cheesecake de Frutas Vermelhas",
+              price: "R$ 19,00",
+              tag: "Artesanal",
+              desc: "Base crocante de biscoito amanteigado, creme leve e geleia caseira de frutas vermelhas.",
+              img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=720&q=80",
+              alt: "Fatia de cheesecake com calda de frutas vermelhas",
+              details: {
+                portion: "Fatia de 130 g",
+                ingredients: "Cream cheese, creme de leite fresco, ovos, baunilha natural, biscoito amanteigado, morango, amora e framboesa.",
+                allergens: "Contém glúten, leite e ovos.",
+                prep: "Assado em banho-maria lento e refrigerado por 12 horas para textura ultracremosa."
+              }
+            },
+            {
+              name: "Croissant de Amêndoas",
+              price: "R$ 16,00",
+              tag: "Fermentação natural",
+              desc: "Folhado leve e amanteigado, recheado com creme de amêndoas e lâminas tostadas.",
+              img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=720&q=80",
+              alt: "Croissant artesanal dourado e folhado",
+              details: {
+                portion: "Unidade de 110 g",
+                ingredients: "Farinha francesa, manteiga extra sem sal, fermento natural, ovos, creme frangipane e amêndoas laminadas.",
+                allergens: "Contém glúten, leite, ovos e oleaginosas (amêndoas).",
+                prep: "Massa folhada com 48 horas de fermentação lenta, assada até ficar crocante por fora e macia por dentro."
+              }
+            }
+          ],
+          salgados: [
+            {
+              name: "Quiche de Alho-Poró e Queijo Minas",
+              price: "R$ 21,00",
+              tag: "Feito na casa",
+              desc: "Massa podre dourada que derrete na boca com recheio cremoso de alho-poró refogado e queijo Minas.",
+              img: "https://images.unsplash.com/photo-1623428187969-5da2dcea5ebf?auto=format&fit=crop&w=720&q=80",
+              alt: "Fatia de quiche artesanal de alho-poró e queijo Minas com massa dourada",
+              details: {
+                portion: "Fatia generosa de 160 g",
+                ingredients: "Farinha de trigo, manteiga sem sal, alho-poró fresco refogado na manteiga, queijo Minas padrão, creme de leite fresco, ovos e noz-moscada.",
+                allergens: "Contém glúten, leite e ovos. Vegetariano.",
+                prep: "Massa pré-assada para manter a crocância e servida aquecida na hora no forno."
+              }
+            },
+            {
+              name: "Pão de Queijo da Canastra (4 un.)",
+              price: "R$ 14,00",
+              tag: "Quentinho",
+              desc: "Casquinha crocante e interior macio, feito com queijo meia-cura legítimo da Serra da Canastra.",
+              img: "https://images.unsplash.com/photo-1598142982901-df6cec10ae35?auto=format&fit=crop&w=720&q=80",
+              alt: "Porção de pães de queijo dourados e assados na hora",
+              details: {
+                portion: "4 unidades (aprox. 160 g)",
+                ingredients: "Polvilho azedo, polvilho doce, queijo artesanal da Serra da Canastra meia-cura, leite integral, ovos caipiras e sal.",
+                allergens: "Não contém glúten. Contém leite e ovos.",
+                prep: "Fornadas contínuas ao longo do dia para sair sempre quente e elástico."
+              }
+            },
+            {
+              name: "Tostex no Pão de Fermentação Natural",
+              price: "R$ 23,00",
+              tag: "Sourdough",
+              desc: "Fatias tostadas na manteiga de ervas com queijo gruyère derretido e tomate confit.",
+              img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=720&q=80",
+              alt: "Sanduíche tostado de pão artesanal cortado ao meio com queijo derretido",
+              details: {
+                portion: "1 sanduíche (aprox. 210 g)",
+                ingredients: "Pão sourdough artesanal, queijo gruyère, tomate confit com tomilho e manteiga de ervas da casa.",
+                allergens: "Contém glúten e leite. Vegetariano.",
+                prep: "Prensado lentamente na chapa até o pão dourar e o queijo derreter por completo."
+              }
+            }
+          ]
+        },
+        gallery: [
+          {
+            img: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=80",
+            alt: "Barista finalizando latte art no balcão da cafeteria",
+            caption: "Latte art preparada na hora pelos nossos baristas"
+          },
+          {
+            img: "https://images.unsplash.com/photo-1623428187969-5da2dcea5ebf?auto=format&fit=crop&w=900&q=80",
+            alt: "Fatia de quiche de alho-poró e queijo Minas recém-assada",
+            caption: "Quiche de alho-poró e queijo Minas — fornada da manhã"
+          },
+          {
+            img: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80",
+            alt: "Salão interno acolhedor com mesas de madeira e luz natural",
+            caption: "Nosso salão principal com iluminação natural"
+          },
+          {
+            img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80",
+            alt: "Pães artesanais de fermentação natural na bancada",
+            caption: "Padaria artesanal de fermentação lenta"
+          },
+          {
+            img: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=900&q=80",
+            alt: "Xícaras de café especial sobre mesa rústica",
+            caption: "Seleção de grãos especiais com torra semanal"
+          },
+          {
+            img: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80",
+            alt: "Ambiente interno da cafeteria com decoração quente e plantas",
+            caption: "Um refúgio tranquilo para trabalhar ou conversar"
+          }
+        ],
+        testimonials: [
+          {
+            initials: "MC",
+            name: "Mariana Costa",
+            role: "Cliente frequente",
+            quote: "O melhor cappuccino da região! A quiche de alho-poró chegou quentinha e o ambiente tem uma calma rara no meio do dia."
+          },
+          {
+            initials: "RA",
+            name: "Rafael Almeida",
+            role: "Designer",
+            quote: "Venho trabalhar aqui duas vezes por semana. Wi-Fi estável, tomadas perto das mesas e o coado V60 é sempre impecável."
+          },
+          {
+            initials: "LP",
+            name: "Luciana Pereira",
+            role: "Vizinha do bairro",
+            quote: "Atendimento super acolhedor e padaria fresquinha de verdade. O cartão fidelidade do Clube Cofe Break já me rendeu vários cafés!"
+          }
+        ]
+      };
+
+      // Ano no rodapé
+      const yearEl = document.getElementById("current-year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      // 1. Tema Claro / Escuro
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("theme-toggle");
+      const THEME_KEY = "cofebreak_theme";
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        if (themeBtn) {
+          const isDark = theme === "dark";
+          themeBtn.setAttribute("aria-pressed", String(isDark));
+          themeBtn.setAttribute("aria-label", isDark ? "Ativar modo claro" : "Ativar modo escuro");
+          themeBtn.textContent = isDark ? "☀️" : "🌙";
+        }
+      }
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      const preferredDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(savedTheme || (preferredDark ? "dark" : "light"));
+
+      themeBtn?.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        localStorage.setItem(THEME_KEY, next);
+        applyTheme(next);
+      });
+
+      // 2. Menu Mobile
+      const navToggle = document.getElementById("nav-toggle");
+      const mobileNav = document.getElementById("mobile-nav");
+      navToggle?.addEventListener("click", () => {
+        const isHidden = mobileNav.hidden;
+        mobileNav.hidden = !isHidden;
+        navToggle.setAttribute("aria-expanded", String(isHidden));
+        navToggle.textContent = isHidden ? "✕" : "☰";
+      });
+      mobileNav?.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          mobileNav.hidden = true;
+          navToggle?.setAttribute("aria-expanded", "false");
+          if (navToggle) navToggle.textContent = "☰";
+        });
+      });
+
+      // 3. Cardápio com Abas + Modal de Detalhes
+      const tabList = document.getElementById("menu-tabs");
+      const menuPanel = document.getElementById("menu-panel");
+      let activeCategory = DATA.categories[0].id;
+
+      function renderMenu(categoryId) {
+        activeCategory = categoryId;
+        const items = DATA.menu[categoryId] || [];
+        tabList.querySelectorAll('[role="tab"]').forEach((btn) => {
+          const active = btn.dataset.cat === categoryId;
+          btn.setAttribute("aria-selected", String(active));
+          btn.tabIndex = active ? 0 : -1;
+        });
+
+        menuPanel.innerHTML = items.map((item) => `
+          <article class="menu-card">
+            <div class="menu-card__media">
+              <img src="${item.img}" alt="${item.alt}" loading="lazy" />
+              <span class="menu-card__tag">${item.tag}</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__top">
+                <h3 class="menu-card__title">${item.name}</h3>
+                <span class="menu-card__price">${item.price}</span>
+              </div>
+              <p class="menu-card__desc">${item.desc}</p>
+              <button type="button" class="menu-card__details-btn" data-cat="${categoryId}" data-name="${item.name}">
+                <span>Ver ingredientes e preparo</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        `).join("");
+
+        menuPanel.querySelectorAll("img").forEach((img) => {
+          img.addEventListener("error", () => { img.src = FALLBACK_IMG; }, { once: true });
+        });
+      }
+
+      tabList.innerHTML = DATA.categories.map((cat, idx) => `
+        <button type="button" role="tab" class="menu-tab" data-cat="${cat.id}"
+                aria-selected="${idx === 0}" tabindex="${idx === 0 ? 0 : -1}">
+          ${cat.label}
+        </button>
+      `).join("");
+
+      const tabButtons = Array.from(tabList.querySelectorAll('[role="tab"]'));
+      tabButtons.forEach((btn, i) => {
+        btn.addEventListener("click", () => renderMenu(btn.dataset.cat));
+        btn.addEventListener("keydown", (e) => {
+          let next = null;
+          if (e.key === "ArrowRight") next = (i + 1) % tabButtons.length;
+          if (e.key === "ArrowLeft") next = (i - 1 + tabButtons.length) % tabButtons.length;
+          if (next !== null) {
+            e.preventDefault();
+            tabButtons[next].focus();
+            renderMenu(tabButtons[next].dataset.cat);
+          }
+        });
+      });
+      renderMenu(activeCategory);
+
+      // Modal de Produto
+      const productModal = document.getElementById("product-modal");
+      const pmClose = document.getElementById("pm-close");
+      const pmBackdrop = productModal.querySelector(".product-modal__backdrop");
+
+      function openProductModal(item) {
+        if (!item) return;
+        const imgEl = document.getElementById("pm-img");
+        imgEl.src = item.img;
+        imgEl.alt = item.alt;
+        imgEl.onerror = () => { imgEl.src = FALLBACK_IMG; };
+        document.getElementById("pm-tag").textContent = item.tag;
+        document.getElementById("pm-title").textContent = item.name;
+        document.getElementById("pm-price").textContent = item.price;
+        document.getElementById("pm-desc").textContent = item.desc;
+        document.getElementById("pm-portion").textContent = item.details.portion;
+        document.getElementById("pm-ingredients").textContent = item.details.ingredients;
+        document.getElementById("pm-allergens").textContent = item.details.allergens;
+        document.getElementById("pm-prep").textContent = item.details.prep;
+        productModal.classList.add("is-open");
+        productModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        pmClose.focus();
+      }
+      function closeProductModal() {
+        productModal.classList.remove("is-open");
+        productModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+      menuPanel.addEventListener("click", (e) => {
+        const btn = e.target.closest(".menu-card__details-btn");
+        if (!btn) return;
+        const item = (DATA.menu[btn.dataset.cat] || []).find((i) => i.name === btn.dataset.name);
+        openProductModal(item);
+      });
+      pmClose.addEventListener("click", closeProductModal);
+      pmBackdrop.addEventListener("click", closeProductModal);
+
+      // 4. Galeria + Lightbox
+      const galleryGrid = document.getElementById("gallery-grid");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxCaption = document.getElementById("lightbox-caption");
+      let lightboxIndex = 0;
+
+      function updateLightbox(index) {
+        lightboxIndex = (index + DATA.gallery.length) % DATA.gallery.length;
+        const item = DATA.gallery[lightboxIndex];
+        lightboxImg.src = item.img;
+        lightboxImg.alt = item.alt;
+        lightboxCaption.textContent = item.caption;
+      }
+      function openLightbox(index) {
+        updateLightbox(index);
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      galleryGrid.innerHTML = DATA.gallery.map((item, idx) => `
+        <button type="button" class="gallery-item" data-index="${idx}" aria-label="Ampliar foto: ${item.caption}">
+          <img src="${item.img}" alt="${item.alt}" loading="lazy" />
+          <span class="gallery-item__caption">${item.caption}</span>
+        </button>
+      `).join("");
+
+      galleryGrid.querySelectorAll(".gallery-item").forEach((btn) => {
+        btn.addEventListener("click", () => openLightbox(Number(btn.dataset.index)));
+        btn.querySelector("img").addEventListener("error", (e) => { e.currentTarget.src = FALLBACK_IMG; }, { once: true });
+      });
+      document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+      document.getElementById("lightbox-prev").addEventListener("click", () => updateLightbox(lightboxIndex - 1));
+      document.getElementById("lightbox-next").addEventListener("click", () => updateLightbox(lightboxIndex + 1));
+      lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (productModal.classList.contains("is-open")) closeProductModal();
+          if (lightbox.classList.contains("is-open")) closeLightbox();
+        }
+        if (lightbox.classList.contains("is-open")) {
+          if (e.key === "ArrowLeft") updateLightbox(lightboxIndex - 1);
+          if (e.key === "ArrowRight") updateLightbox(lightboxIndex + 1);
+        }
+      });
+
+      // 5. Depoimentos
+      document.getElementById("testimonials-grid").innerHTML = DATA.testimonials.map((t) => `
+        <article class="testimonial-card">
+          <div>
+            <div class="testimonial-card__stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            <p class="testimonial-card__quote">“${t.quote}”</p>
+          </div>
+          <div class="testimonial-card__author">
+            <span class="testimonial-card__avatar" aria-hidden="true">${t.initials}</span>
+            <div>
+              <span class="testimonial-card__name">${t.name}</span>
+              <span class="testimonial-card__role">${t.role}</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      // 6. Clube Cofe Break (Login / Cadastro / Recuperação)
+      const USERS_KEY = "cofebreak_users_v1";
+      const SESSION_KEY = "cofebreak_session_v1";
+      const authFormsWrap = document.getElementById("auth-forms-wrap");
+      const memberArea = document.getElementById("member-area");
+      const authTabLogin = document.getElementById("auth-tab-login");
+      const authTabRegister = document.getElementById("auth-tab-register");
+      const loginForm = document.getElementById("login-form");
+      const registerForm = document.getElementById("register-form");
+      const recoverForm = document.getElementById("recover-form");
+      const authStatus = document.getElementById("auth-status");
+      const headerClubBtn = document.getElementById("header-club-btn");
+
+      const getUsers = () => { try { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); } catch { return []; } };
+      const saveUsers = (u) => localStorage.setItem(USERS_KEY, JSON.stringify(u));
+      const getSession = () => { try { return JSON.parse(localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY) || "null"); } catch { return null; } };
+      const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      function setStatus(msg, type) {
+        authStatus.textContent = msg;
+        authStatus.className = `auth-status is-${type}`;
+      }
+      function clearStatus() {
+        authStatus.textContent = "";
+        authStatus.className = "auth-status";
+      }
+      function setFieldError(id, msg) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = msg || "";
+      }
+
+      function switchAuthMode(mode) {
+        loginForm.hidden = mode !== "login";
+        registerForm.hidden = mode !== "register";
+        recoverForm.hidden = mode !== "recover";
+        authTabLogin.setAttribute("aria-selected", String(mode === "login"));
+        authTabRegister.setAttribute("aria-selected", String(mode === "register"));
+        clearStatus();
+      }
+      authTabLogin.addEventListener("click", () => switchAuthMode("login"));
+      authTabRegister.addEventListener("click", () => switchAuthMode("register"));
+      document.getElementById("forgot-pass-btn").addEventListener("click", () => switchAuthMode("recover"));
+      document.getElementById("back-to-login-btn").addEventListener("click", () => switchAuthMode("login"));
+
+      document.querySelectorAll(".toggle-pass").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const input = document.getElementById(btn.dataset.target);
+          const show = input.type === "password";
+          input.type = show ? "text" : "password";
+          btn.textContent = show ? "Ocultar" : "Mostrar";
+          btn.setAttribute("aria-pressed", String(show));
+        });
+      });
+
+      function renderMember(user) {
+        authFormsWrap.hidden = true;
+        memberArea.hidden = false;
+        document.getElementById("member-name").textContent = `Olá, ${user.name}!`;
+        document.getElementById("member-email").textContent = user.email;
+        if (headerClubBtn) headerClubBtn.textContent = `Olá, ${user.name.split(" ")[0]}`;
+        const stamps = Math.min(10, Math.max(0, user.stamps || 0));
+        document.getElementById("stamps-counter").textContent =
+          stamps >= 10
+            ? "Parabéns! Você completou 10 selos e ganhou 1 café especial grátis."
+            : `${stamps} de 10 selos acumulados — faltam ${10 - stamps} para seu café grátis.`;
+        document.getElementById("stamps-grid").innerHTML = Array.from({ length: 10 }, (_, i) => {
+          const filled = i < stamps;
+          return `<div class="stamp ${filled ? "is-filled" : ""}">${filled ? "☕" : i + 1}</div>`;
+        }).join("");
+      }
+
+      registerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearStatus();
+        const name = document.getElementById("reg-name").value.trim();
+        const email = document.getElementById("reg-email").value.trim().toLowerCase();
+        const password = document.getElementById("reg-password").value;
+
+        let ok = true;
+        if (name.length < 2) { setFieldError("reg-name-err", "Informe seu nome completo."); ok = false; } else setFieldError("reg-name-err", "");
+        if (!isValidEmail(email)) { setFieldError("reg-email-err", "Digite um e-mail válido."); ok = false; } else setFieldError("reg-email-err", "");
+        if (password.length < 6) { setFieldError("reg-password-err", "A senha precisa ter pelo menos 6 caracteres."); ok = false; } else setFieldError("reg-password-err", "");
+        if (!ok) return;
+
+        const users = getUsers();
+        if (users.some((u) => u.email === email)) {
+          setStatus("Erro: já existe uma conta cadastrada com este e-mail.", "error");
+          return;
+        }
+        const newUser = { name, email, password, stamps: 1 };
+        users.push(newUser);
+        saveUsers(users);
+        localStorage.setItem(SESSION_KEY, JSON.stringify(newUser));
+        registerForm.reset();
+        renderMember(newUser);
+      });
+
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearStatus();
+        const email = document.getElementById("login-email").value.trim().toLowerCase();
+        const password = document.getElementById("login-password").value;
+        const remember = document.getElementById("login-remember").checked;
+
+        let ok = true;
+        if (!isValidEmail(email)) { setFieldError("login-email-err", "Digite um e-mail válido."); ok = false; } else setFieldError("login-email-err", "");
+        if (!password) { setFieldError("login-password-err", "Digite sua senha."); ok = false; } else setFieldError("login-password-err", "");
+        if (!ok) return;
+
+        const user = getUsers().find((u) => u.email === email && u.password === password);
+        if (!user) {
+          setStatus("Erro: e-mail ou senha incorretos. Verifique ou clique em 'Esqueci minha senha'.", "error");
+          return;
+        }
+        (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, JSON.stringify(user));
+        loginForm.reset();
+        renderMember(user);
+      });
+
+      recoverForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearStatus();
+        const email = document.getElementById("rec-email").value.trim().toLowerCase();
+        const newPass = document.getElementById("rec-password").value;
+        const confirmPass = document.getElementById("rec-password-confirm").value;
+
+        let ok = true;
+        if (!isValidEmail(email)) { setFieldError("rec-email-err", "Digite um e-mail válido."); ok = false; } else setFieldError("rec-email-err", "");
+        if (newPass.length < 6) { setFieldError("rec-password-err", "A nova senha precisa ter pelo menos 6 caracteres."); ok = false; } else setFieldError("rec-password-err", "");
+        if (confirmPass !== newPass) { setFieldError("rec-password-confirm-err", "As senhas não coincidem."); ok = false; } else setFieldError("rec-password-confirm-err", "");
+        if (!ok) return;
+
+        const users = getUsers();
+        const idx = users.findIndex((u) => u.email === email);
+        if (idx === -1) {
+          setStatus("Erro: não encontramos nenhuma conta cadastrada com este e-mail.", "error");
+          return;
+        }
+        users[idx].password = newPass;
+        saveUsers(users);
+        recoverForm.reset();
+        switchAuthMode("login");
+        setStatus("Senha redefinida com sucesso! Agora você já pode entrar.", "success");
+      });
+
+      document.getElementById("add-stamp-btn").addEventListener("click", () => {
+        const session = getSession();
+        if (!session) return;
+        const users = getUsers();
+        session.stamps = session.stamps >= 10 ? 1 : (session.stamps || 0) + 1;
+        const idx = users.findIndex((u) => u.email === session.email);
+        if (idx >= 0) { users[idx].stamps = session.stamps; saveUsers(users); }
+        if (localStorage.getItem(SESSION_KEY)) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        else sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        renderMember(session);
+      });
+
+      document.getElementById("logout-btn").addEventListener("click", () => {
+        localStorage.removeItem(SESSION_KEY);
+        sessionStorage.removeItem(SESSION_KEY);
+        authFormsWrap.hidden = false;
+        memberArea.hidden = true;
+        if (headerClubBtn) headerClubBtn.textContent = "Clube / Entrar";
+        switchAuthMode("login");
+        setStatus("Você saiu da sua conta com segurança.", "success");
+      });
+
+      const existingSession = getSession();
+      if (existingSession) renderMember(existingSession);
+
+      // 7. Hero Interativo (Parallax + Partículas)
+      const heroSection = document.getElementById("inicio");
+      const heroImg = heroSection.querySelector(".hero__img");
+      const heroCanvas = document.getElementById("hero-canvas");
+      const heroGlow = document.getElementById("hero-glow");
+      const ctx = heroCanvas.getContext("2d");
+      let width = 0, height = 0, isHeroVisible = true, time = 0;
+      const mouse = { targetX: 0, targetY: 0, currentX: 0, currentY: 0, px: -999, py: -999 };
+      const particles = [];
+
+      function resizeCanvas() {
+        const rect = heroSection.getBoundingClientRect();
+        width = heroCanvas.width = rect.width;
+        height = heroCanvas.height = rect.height;
+      }
+      function createParticle(randomY = false) {
+        const isSteam = Math.random() < 0.28;
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : height + Math.random() * 60,
+          radius: isSteam ? 28 + Math.random() * 45 : 1.2 + Math.random() * 2.8,
+          speedY: isSteam ? 0.25 + Math.random() * 0.35 : 0.3 + Math.random() * 0.65,
+          drift: (Math.random() - 0.5) * 0.4,
+          alpha: isSteam ? 0.035 + Math.random() * 0.04 : 0.25 + Math.random() * 0.55,
+          phase: Math.random() * Math.PI * 2,
+          isSteam
+        };
+      }
+      resizeCanvas();
+      for (let i = 0; i < 36; i++) particles.push(createParticle(true));
+      window.addEventListener("resize", resizeCanvas);
+
+      heroSection.addEventListener("pointermove", (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        mouse.targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        mouse.targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        mouse.px = e.clientX - rect.left;
+        mouse.py = e.clientY - rect.top;
+        heroGlow.style.setProperty("--mx", `${mouse.px}px`);
+        heroGlow.style.setProperty("--my", `${mouse.py}px`);
+      });
+      heroSection.addEventListener("pointerleave", () => {
+        mouse.targetX = mouse.targetY = 0;
+        mouse.px = mouse.py = -999;
+      });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => { isHeroVisible = entries[0].isIntersecting; }, { threshold: 0.05 }).observe(heroSection);
+      }
+
+      function animateHero() {
+        if (isHeroVisible && !root.classList.contains("a11y-no-motion")) {
+          time += 0.012;
+          mouse.currentX += (mouse.targetX - mouse.currentX) * 0.05;
+          mouse.currentY += (mouse.targetY - mouse.currentY) * 0.05;
+          const parallaxY = Math.min(window.scrollY, height) * 0.2;
+          const scale = 1.08 + Math.sin(time * 0.6) * 0.02;
+          heroImg.style.transform = `translate3d(${-mouse.currentX * 14}px, ${-mouse.currentY * 10 + parallaxY}px, 0) scale(${scale})`;
+
+          ctx.clearRect(0, 0, width, height);
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.y -= p.speedY;
+            p.x += Math.sin(time + p.phase) * 0.35 + p.drift;
+            if (p.y < -p.radius * 2) { particles[i] = createParticle(false); continue; }
+            if (p.isSteam) {
+              const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
+              grad.addColorStop(0, `rgba(255, 244, 228, ${p.alpha})`);
+              grad.addColorStop(1, "rgba(255, 244, 228, 0)");
+              ctx.fillStyle = grad;
+            } else {
+              const twinkle = p.alpha * (0.65 + 0.35 * Math.sin(time * 2.5 + p.phase));
+              ctx.fillStyle = `rgba(244, 198, 128, ${twinkle})`;
+            }
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(animateHero);
+      }
+      animateHero();
+
+      // 8. Menu de Acessibilidade
+      const a11yFab = document.getElementById("a11y-fab");
+      const a11yPanel = document.getElementById("a11y-panel");
+      const a11yTtsTip = document.getElementById("a11y-tts-tip");
+      const A11Y_KEY = "cofebreak_a11y_v1";
+      let a11yState = { fontScale: 100, contrast: false, links: false, spacing: false, dyslexia: false, grayscale: false, noMotion: false, cursor: false };
+      let ttsActive = false;
+
+      function speakText(text) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "pt-BR";
+        window.speechSynthesis.speak(u);
+      }
+
+      function applyA11y() {
+        root.style.fontSize = `${a11yState.fontScale}%`;
+        root.classList.toggle("a11y-contrast", a11yState.contrast);
+        root.classList.toggle("a11y-links", a11yState.links);
+        root.classList.toggle("a11y-spacing", a11yState.spacing);
+        root.classList.toggle("a11y-dyslexia", a11yState.dyslexia);
+        root.classList.toggle("a11y-grayscale", a11yState.grayscale);
+        root.classList.toggle("a11y-no-motion", a11yState.noMotion);
+        root.classList.toggle("a11y-cursor", a11yState.cursor);
+
+        a11yPanel.querySelectorAll(".a11y-opt").forEach((btn) => {
+          const k = btn.dataset.a11y;
+          if (k === "tts") btn.classList.toggle("is-active", ttsActive);
+          else if (k === "font-up") btn.classList.toggle("is-active", a11yState.fontScale > 100);
+          else if (k === "font-down") btn.classList.toggle("is-active", a11yState.fontScale < 100);
+          else if (k === "no-motion") btn.classList.toggle("is-active", a11yState.noMotion);
+          else if (k in a11yState) btn.classList.toggle("is-active", Boolean(a11yState[k]));
+        });
+        try { localStorage.setItem(A11Y_KEY, JSON.stringify(a11yState)); } catch {}
+      }
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(A11Y_KEY) || "null");
+        if (saved) a11yState = { ...a11yState, ...saved };
+      } catch {}
+      applyA11y();
+
+      function setA11yPanel(open) {
+        a11yPanel.classList.toggle("is-open", open);
+        a11yPanel.setAttribute("aria-hidden", String(!open));
+        a11yFab.setAttribute("aria-expanded", String(open));
+      }
+      a11yFab.addEventListener("click", () => setA11yPanel(!a11yPanel.classList.contains("is-open")));
+      document.getElementById("a11y-close").addEventListener("click", () => setA11yPanel(false));
+
+      a11yPanel.addEventListener("click", (e) => {
+        const btn = e.target.closest(".a11y-opt");
+        if (!btn) return;
+        const action = btn.dataset.a11y;
+        if (action === "tts") {
+          ttsActive = !ttsActive;
+          a11yTtsTip.hidden = !ttsActive;
+          if (ttsActive) speakText("Leitura em voz alta ativada. Clique em qualquer texto da página para ouvir.");
+          else window.speechSynthesis?.cancel();
+        } else if (action === "font-up") a11yState.fontScale = Math.min(130, a11yState.fontScale + 10);
+        else if (action === "font-down") a11yState.fontScale = Math.max(85, a11yState.fontScale - 10);
+        else if (action === "no-motion") a11yState.noMotion = !a11yState.noMotion;
+        else if (action in a11yState) a11yState[action] = !a11yState[action];
+        applyA11y();
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!ttsActive) return;
+        if (e.target.closest("#a11y-panel") || e.target.closest("#a11y-fab")) return;
+        const text = (e.target.innerText || e.target.getAttribute("aria-label") || "").trim();
+        if (text) speakText(text);
+      });
+
+      document.getElementById("a11y-reset").addEventListener("click", () => {
+        a11yState = { fontScale: 100, contrast: false, links: false, spacing: false, dyslexia: false, grayscale: false, noMotion: false, cursor: false };
+        ttsActive = false;
+        a11yTtsTip.hidden = true;
+        window.speechSynthesis?.cancel();
+        applyA11y();
+      });
+    })();
+  </script>
+</body>
+</html>

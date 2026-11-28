@@ -1,6 +1,6 @@
 /* ==========================================================================
    Cofe Break — Dados do Cardápio, Galeria e Depoimentos
-   Nota: Itens fictícios marcados com [SUBSTITUIR] para fácil personalização.
+   Nota: Itens fictícios marcados com 
    ========================================================================== */
 
 window.COFE_BREAK_DATA = {
@@ -155,19 +155,19 @@ window.COFE_BREAK_DATA = {
     {
       initials: "MC",
       name: "Mariana Costa",
-      role: "Cliente frequente [SUBSTITUIR]",
+      role: "Cliente frequente ",
       quote: "O melhor cappuccino da região! A quiche de alho-poró chegou quentinha e o ambiente tem uma calma rara no meio do dia."
     },
     {
       initials: "RA",
       name: "Rafael Almeida",
-      role: "Designer [SUBSTITUIR]",
+      role: "Designer ",
       quote: "Venho trabalhar aqui duas vezes por semana. Wi-Fi estável, tomadas perto das mesas e o coado V60 é sempre impecável."
     },
     {
       initials: "LP",
       name: "Luciana Pereira",
-      role: "Vizinha do bairro [SUBSTITUIR]",
+      role: "Vizinha do bairro ",
       quote: "Atendimento super acolhedor e padaria fresquinha de verdade. O cartão fidelidade do Clube Cofe Break já me rendeu vários cafés!"
     }
   ]

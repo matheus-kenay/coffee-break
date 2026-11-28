@@ -1389,5 +1389,256 @@ button, input {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  /* ==========================================================================
+   Botão de detalhes nos cards + Modal de Produto
+   ========================================================================== */
+.menu-card__details-btn {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border: none;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-align: left;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  transition: color var(--transition);
+}
+.menu-card__details-btn:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+.link-btn {
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  padding: 0.2rem;
+}
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.product-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1600;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.product-modal.is-open {
+  display: flex;
+}
+.product-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 10, 7, 0.78);
+  backdrop-filter: blur(5px);
+}
+.product-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 600px);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.product-modal__close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 2;
+}
+.product-modal__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--surface);
+  overflow: hidden;
+}
+.product-modal__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.product-modal__body {
+  padding: 1.5rem;
+}
+.pm-specs {
+  margin: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+.pm-specs > div {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+}
+.pm-specs dt {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+.pm-specs dd {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+/* ==========================================================================
+   Menu Flutuante de Acessibilidade
+   ========================================================================== */
+.a11y-fab {
+  position: fixed;
+  right: 12px;
+  bottom: 24px;
+  z-index: 1400;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid #FFFDF9;
+  background: #4F2D7F;
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: transform var(--transition), background-color var(--transition);
+}
+.a11y-fab:hover {
+  transform: scale(1.08);
+  background: #3B1F63;
+}
+
+.a11y-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 88px;
+  z-index: 1450;
+  width: min(calc(100vw - 32px), 340px);
+  max-height: 78vh;
+  overflow-y: auto;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  display: none;
+}
+.a11y-panel.is-open {
+  display: block;
+}
+.a11y-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background: #4F2D7F;
+  color: #FFFFFF;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.a11y-panel__head .icon-btn {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.35);
+  width: 34px;
+  height: 34px;
+}
+.a11y-panel__body {
+  padding: 1rem;
+}
+.a11y-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+.a11y-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.85rem 0.5rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+.a11y-opt:hover {
+  border-color: #4F2D7F;
+}
+.a11y-opt.is-active {
+  background: #4F2D7F;
+  color: #FFFFFF;
+  border-color: #4F2D7F;
+}
+.a11y-opt__icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.a11y-tip {
+  margin: 0.75rem 0 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 0.8rem;
+}
+
+/* Modos de Acessibilidade aplicados no <html> */
+html.a11y-contrast {
+  filter: contrast(1.35);
+}
+html.a11y-grayscale {
+  filter: grayscale(1);
+}
+html.a11y-contrast.a11y-grayscale {
+  filter: contrast(1.35) grayscale(1);
+}
+html.a11y-links a,
+html.a11y-links button {
+  text-decoration: underline !important;
+  outline: 2px dashed var(--accent) !important;
+  outline-offset: 2px;
+}
+html.a11y-spacing * {
+  letter-spacing: 0.08em !important;
+  word-spacing: 0.16em !important;
+  line-height: 1.9 !important;
+}
+html.a11y-dyslexia,
+html.a11y-dyslexia * {
+  font-family: Arial, Verdana, Helvetica, sans-serif !important;
+}
+html.a11y-no-motion *,
+html.a11y-no-motion *::before,
+html.a11y-no-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+html.a11y-cursor,
+html.a11y-cursor * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' stroke='%23fff' stroke-width='1.5' d='M4 2l14 10-6 1.5L9 20z'/%3E%3C/svg%3E") 4 2, auto !important;
+}
   }
 }

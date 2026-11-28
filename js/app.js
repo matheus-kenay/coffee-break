@@ -154,6 +154,10 @@
             <span class="menu-card__price">${item.price}</span>
           </div>
           <p class="menu-card__desc">${item.desc}</p>
+          <button type="button" class="menu-card__details-btn" data-cat="${categoryId}" data-name="${item.name}">
+            <span>Ver ingredientes e preparo</span>
+            <span aria-hidden="true">→</span>
+          </button>
         </div>
       </article>`
       )
@@ -666,4 +670,253 @@
 
     animateHero();
   }
+// --------------------------------------------------------------------------
+  // 9. Modal de Detalhes do Produto (Ingredientes, Alérgenos e Preparo)
+  // --------------------------------------------------------------------------
+  const productModal = document.getElementById("product-modal");
+  const pmClose = document.getElementById("pm-close");
+  const pmBackdrop = productModal?.querySelector(".product-modal__backdrop");
+
+  function openProductModal(item) {
+    if (!productModal || !item) return;
+    const imgEl = document.getElementById("pm-img");
+    imgEl.src = item.img;
+    imgEl.alt = item.alt;
+    imgEl.onerror = () => { imgEl.src = FALLBACK_IMG; };
+
+    document.getElementById("pm-tag").textContent = item.tag;
+    document.getElementById("pm-title").textContent = item.name;
+    document.getElementById("pm-price").textContent = item.price;
+    document.getElementById("pm-desc").textContent = item.desc;
+
+    const d = item.details || {};
+    document.getElementById("pm-portion").textContent = d.portion || "Porção individual.";
+    document.getElementById("pm-ingredients").textContent = d.ingredients || "Ingredientes frescos selecionados.";
+    document.getElementById("pm-allergens").textContent = d.allergens || "Consulte nossa equipe sobre alérgenos.";
+    document.getElementById("pm-prep").textContent = d.prep || "Preparado na hora.";
+
+    productModal.classList.add("is-open");
+    productModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    pmClose?.focus();
+  }
+
+  function closeProductModal() {
+    if (!productModal) return;
+    productModal.classList.remove("is-open");
+    productModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  menuPanel?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".menu-card__details-btn");
+    if (!btn) return;
+    const list = DATA.menu[btn.dataset.cat] || [];
+    const item = list.find((i) => i.name === btn.dataset.name);
+    openProductModal(item);
+  });
+
+  pmClose?.addEventListener("click", closeProductModal);
+  pmBackdrop?.addEventListener("click", closeProductModal);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && productModal?.classList.contains("is-open")) {
+      closeProductModal();
+    }
+  });
+
+  // --------------------------------------------------------------------------
+  // 10. Recuperação de Senha ("Esqueci minha senha")
+  // --------------------------------------------------------------------------
+  const forgotPassBtn = document.getElementById("forgot-pass-btn");
+  const backToLoginBtn = document.getElementById("back-to-login-btn");
+  const recoverForm = document.getElementById("recover-form");
+
+  function showRecoverForm() {
+    if (loginForm) loginForm.hidden = true;
+    if (registerForm) registerForm.hidden = true;
+    if (recoverForm) recoverForm.hidden = false;
+    authTabLogin?.setAttribute("aria-selected", "false");
+    authTabRegister?.setAttribute("aria-selected", "false");
+    clearStatus();
+  }
+
+  forgotPassBtn?.addEventListener("click", showRecoverForm);
+  backToLoginBtn?.addEventListener("click", () => {
+    if (recoverForm) recoverForm.hidden = true;
+    switchAuthMode("login");
+  });
+
+  // Garante que clicar nas abas "Entrar" ou "Criar conta" esconde a recuperação
+  authTabLogin?.addEventListener("click", () => { if (recoverForm) recoverForm.hidden = true; });
+  authTabRegister?.addEventListener("click", () => { if (recoverForm) recoverForm.hidden = true; });
+
+  recoverForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    clearStatus();
+
+    const email = document.getElementById("rec-email").value.trim().toLowerCase();
+    const newPass = document.getElementById("rec-password").value;
+    const confirmPass = document.getElementById("rec-password-confirm").value;
+
+    let valid = true;
+    if (!isValidEmail(email)) {
+      setFieldError("rec-email", "rec-email-err", "Digite um e-mail válido.");
+      valid = false;
+    } else setFieldError("rec-email", "rec-email-err", "");
+
+    if (newPass.length < 6) {
+      setFieldError("rec-password", "rec-password-err", "A nova senha precisa ter pelo menos 6 caracteres.");
+      valid = false;
+    } else setFieldError("rec-password", "rec-password-err", "");
+
+    if (confirmPass !== newPass) {
+      setFieldError("rec-password-confirm", "rec-password-confirm-err", "As senhas não coincidem.");
+      valid = false;
+    } else setFieldError("rec-password-confirm", "rec-password-confirm-err", "");
+
+    if (!valid) return;
+
+    const users = getUsers();
+    const idx = users.findIndex((u) => u.email === email);
+
+    if (idx === -1) {
+      setStatus("Erro: não encontramos nenhuma conta cadastrada com este e-mail.", "error");
+      return;
+    }
+
+    users[idx].password = newPass;
+    saveUsers(users);
+    recoverForm.reset();
+    recoverForm.hidden = true;
+    switchAuthMode("login");
+    setStatus("Senha redefinida com sucesso! Agora você já pode entrar com a nova senha.", "success");
+  });
+
+  // --------------------------------------------------------------------------
+  // 11. Menu de Acessibilidade (Leitor de Voz + Alterações Globais)
+  // --------------------------------------------------------------------------
+  const a11yFab = document.getElementById("a11y-fab");
+  const a11yPanel = document.getElementById("a11y-panel");
+  const a11yClose = document.getElementById("a11y-close");
+  const a11yReset = document.getElementById("a11y-reset");
+  const a11yTtsTip = document.getElementById("a11y-tts-tip");
+  const A11Y_KEY = "cofebreak_a11y_v1";
+
+  let a11yState = {
+    fontScale: 100,
+    contrast: false,
+    links: false,
+    spacing: false,
+    dyslexia: false,
+    grayscale: false,
+    noMotion: false,
+    cursor: false
+  };
+
+  let ttsActive = false;
+
+  function speakText(text) {
+    if (!("speechSynthesis" in window)) {
+      alert("Seu navegador não suporta leitura em voz alta.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "pt-BR";
+    utter.rate = 1;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function applyA11y() {
+    root.style.fontSize = `${a11yState.fontScale}%`;
+    root.classList.toggle("a11y-contrast", a11yState.contrast);
+    root.classList.toggle("a11y-links", a11yState.links);
+    root.classList.toggle("a11y-spacing", a11yState.spacing);
+    root.classList.toggle("a11y-dyslexia", a11yState.dyslexia);
+    root.classList.toggle("a11y-grayscale", a11yState.grayscale);
+    root.classList.toggle("a11y-no-motion", a11yState.noMotion);
+    root.classList.toggle("a11y-cursor", a11yState.cursor);
+
+    a11yPanel?.querySelectorAll(".a11y-opt").forEach((btn) => {
+      const key = btn.dataset.a11y;
+      if (key === "tts") btn.classList.toggle("is-active", ttsActive);
+      else if (key === "font-up") btn.classList.toggle("is-active", a11yState.fontScale > 100);
+      else if (key === "font-down") btn.classList.toggle("is-active", a11yState.fontScale < 100);
+      else if (key === "no-motion") btn.classList.toggle("is-active", a11yState.noMotion);
+      else if (key in a11yState) btn.classList.toggle("is-active", Boolean(a11yState[key]));
+    });
+
+    try {
+      localStorage.setItem(A11Y_KEY, JSON.stringify(a11yState));
+    } catch {}
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(A11Y_KEY) || "null");
+    if (saved) a11yState = { ...a11yState, ...saved };
+  } catch {}
+  applyA11y();
+
+  function setA11yPanel(open) {
+    if (!a11yPanel || !a11yFab) return;
+    a11yPanel.classList.toggle("is-open", open);
+    a11yPanel.setAttribute("aria-hidden", String(!open));
+    a11yFab.setAttribute("aria-expanded", String(open));
+  }
+
+  a11yFab?.addEventListener("click", () => {
+    setA11yPanel(!a11yPanel.classList.contains("is-open"));
+  });
+  a11yClose?.addEventListener("click", () => setA11yPanel(false));
+
+  a11yPanel?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".a11y-opt");
+    if (!btn) return;
+    const action = btn.dataset.a11y;
+
+    if (action === "tts") {
+      ttsActive = !ttsActive;
+      if (a11yTtsTip) a11yTtsTip.hidden = !ttsActive;
+      if (ttsActive) {
+        speakText("Leitura em voz alta ativada. Clique em qualquer texto da página para ouvir.");
+      } else {
+        window.speechSynthesis?.cancel();
+      }
+    } else if (action === "font-up") {
+      a11yState.fontScale = Math.min(130, a11yState.fontScale + 10);
+    } else if (action === "font-down") {
+      a11yState.fontScale = Math.max(85, a11yState.fontScale - 10);
+    } else if (action === "no-motion") {
+      a11yState.noMotion = !a11yState.noMotion;
+    } else if (action in a11yState) {
+      a11yState[action] = !a11yState[action];
+    }
+
+    applyA11y();
+  });
+
+  // Quando o modo leitura estiver ativo, clicar em qualquer texto lê em voz alta
+  document.addEventListener("click", (e) => {
+    if (!ttsActive) return;
+    if (e.target.closest("#a11y-panel") || e.target.closest("#a11y-fab")) return;
+    const text = (e.target.innerText || e.target.getAttribute("aria-label") || "").trim();
+    if (text) speakText(text);
+  });
+
+  a11yReset?.addEventListener("click", () => {
+    a11yState = {
+      fontScale: 100,
+      contrast: false,
+      links: false,
+      spacing: false,
+      dyslexia: false,
+      grayscale: false,
+      noMotion: false,
+      cursor: false
+    };
+    ttsActive = false;
+    if (a11yTtsTip) a11yTtsTip.hidden = true;
+    window.speechSynthesis?.cancel();
+    applyA11y();
+  });
 })();

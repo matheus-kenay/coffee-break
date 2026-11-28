@@ -1,285 +1,156 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cofe Break — Cafeteria Artesanal &amp; Padaria de Fermentação Natural</title>
+  <title>Cofe Break — Cafeteria Artesanal &amp; Padaria</title>
   <meta
     name="description"
-    content="Cofe Break: cafeteria artesanal com grãos especiais, torra própria, bolos caseiros, quiches frescas e um ambiente acolhedor feito à mão todos os dias."
+    content="Cofe Break: cafés especiais de torra semanal, padaria de fermentação natural e um ambiente acolhedor para a sua pausa."
   />
-
-  <!-- Otimização de fontes: preconnect + swap -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-
   <link rel="stylesheet" href="css/styles.css" />
-  <script src="js/data.js" defer></script>
-  <script src="js/app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
 
-  <!-- 1. Cabeçalho Fixo -->
-  <header class="site-header">
-    <div class="container header__inner">
-      <a href="#inicio" class="brand" aria-label="Cofe Break — voltar ao início">
-        <span class="brand__mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
-            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
-            <line x1="6" y1="2" x2="6" y2="4" />
-            <line x1="10" y1="2" x2="10" y2="4" />
-            <line x1="14" y1="2" x2="14" y2="4" />
-          </svg>
-        </span>
-        <span>Cofe Break</span>
+  <!-- Cabeçalho -->
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a href="#topo" class="brand" aria-label="Cofe Break - Página inicial">
+        <span class="brand__mark" aria-hidden="true">☕</span>
+        <span class="brand__name">Cofe Break</span>
       </a>
 
-      <nav class="nav-desktop" aria-label="Navegação principal">
-        <a class="nav-link" href="#inicio" aria-current="location">Início</a>
-        <a class="nav-link" href="#cardapio">Cardápio</a>
-        <a class="nav-link" href="#sobre">Sobre</a>
-        <a class="nav-link" href="#galeria">Galeria</a>
-        <a class="nav-link" href="#depoimentos">Depoimentos</a>
-        <a class="nav-link" href="#visite-nos">Visite-nos</a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#cardapio">Cardápio</a>
+        <a href="#galeria">Ambiente</a>
+        <a href="#historia">Nossa história</a>
+        <a href="#clube">Clube</a>
+        <a href="#contato">Contato</a>
       </nav>
 
-      <div class="header__actions">
-        <a id="header-club-btn" href="#clube" class="btn btn--primary btn--sm">Clube / Entrar</a>
+      <div class="header-actions">
         <button
           id="theme-toggle"
           type="button"
           class="icon-btn"
           aria-label="Alternar tema claro e escuro"
           aria-pressed="false"
-        ></button>
+        >
+          🌙
+        </button>
         <button
-          id="menu-open"
+          id="nav-toggle"
           type="button"
-          class="icon-btn menu-toggle"
+          class="icon-btn nav-toggle"
           aria-label="Abrir menu de navegação"
           aria-expanded="false"
-          aria-controls="mobile-drawer"
+          aria-controls="mobile-nav"
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="20" y2="17" />
-          </svg>
+          ☰
         </button>
       </div>
     </div>
+
+    <!-- Menu Mobile -->
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Navegação mobile" hidden>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#galeria">Ambiente</a>
+      <a href="#historia">Nossa história</a>
+      <a href="#clube">Clube</a>
+      <a href="#contato">Contato</a>
+    </nav>
   </header>
 
-  <!-- Menu Mobile -->
-  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
-    <div class="mobile-drawer__backdrop"></div>
-    <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu mobile">
-      <div class="mobile-drawer__head">
-        <span class="brand">Cofe Break</span>
-        <button id="menu-close" type="button" class="icon-btn" aria-label="Fechar menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-      <nav class="mobile-drawer__nav" aria-label="Links do menu mobile">
-        <a class="nav-link" href="#inicio">Início</a>
-        <a class="nav-link" href="#cardapio">Cardápio</a>
-        <a class="nav-link" href="#sobre">Sobre nós</a>
-        <a class="nav-link" href="#galeria">Galeria</a>
-        <a class="nav-link" href="#depoimentos">Depoimentos</a>
-        <a class="nav-link" href="#clube">Clube Cofe Break (Login / Cadastro)</a>
-        <a class="nav-link" href="#visite-nos">Visite-nos</a>
-      </nav>
-    </div>
-  </div>
-
   <main id="conteudo-principal">
-    <!-- 2. Abertura (Grand Opening) -->
-     <!-- 2. Abertura (Grand Opening) -->
-    <section id="inicio" class="hero" aria-label="Boas-vindas à Cofe Break">
-      <div class="hero__media" aria-hidden="true">
-        <img
-          class="hero__img"
-          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80"
-          alt=""
-          width="1600"
-          height="1067"
-          fetchpriority="high"
-        />
-        <div class="hero__overlay"></div>
-        <canvas id="hero-canvas" class="hero__canvas"></canvas>
-        <div id="hero-glow" class="hero__glow"></div>
-      </div>
-        <img
-          class="hero__img"
-          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80"
-          alt=""
-          width="1600"
-          height="1067"
-          fetchpriority="high"
-        />
-        <div class="hero__overlay"></div>
-        <div class="hero__media" aria-hidden="true">
-        <img
-          class="hero__img"
-          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80"
-          alt=""
-          width="1600"
-          height="1067"  
-          fetchpriority="high"
-        />
-        <div class="hero__overlay"></div>
-        <!-- ADICIONE ESTAS DUAS LINHAS -->
-        <canvas id="hero-canvas" class="hero__canvas"></canvas>
-        <div id="hero-glow" class="hero__glow"></div>
-      </div>
-      </div>
-
-      <div class="container hero__content">
-        <span class="hero__badge">✦ Feito à mão todos os dias</span>
-        <h1 class="hero__title">O aroma da torra fresca em cada pausa do seu dia.</h1>
-        <p class="hero__lead">
-          Bem-vindo à <strong>Cofe Break</strong> — nossa cafeteria artesanal onde grãos
-          selecionados, padaria de fermentação natural e receitas afetivas se encontram em um
-          espaço acolhedor.
-        </p>
-        <div class="hero__actions">
-          <a href="#cardapio" class="btn btn--primary">Ver cardápio</a>
-          <a href="#visite-nos" class="btn btn--ghost-light">Como chegar</a>
-        </div>
-        <div class="hero__meta">
-          <span><strong>Seg a Sex:</strong> 07h30 às 20h00 </span>
-          <span><strong>Sáb e Dom:</strong> 08h30 às 19h00 </span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Faixa de Destaques -->
-    <section class="highlights" aria-label="Nossos diferenciais">
-      <div class="container highlights__grid">
-        <div class="highlight-item">
-          <div class="highlight-item__icon" aria-hidden="true">☕</div>
-          <div>
-            <h2 class="highlight-item__title">Grãos Especiais</h2>
-            <p class="highlight-item__desc">Microlotes 100% arábica de produtores brasileiros.</p>
-          </div>
-        </div>
-        <div class="highlight-item">
-          <div class="highlight-item__icon" aria-hidden="true">🔥</div>
-          <div>
-            <h2 class="highlight-item__title">Torra Artesanal</h2>
-            <p class="highlight-item__desc">Pequenos lotes torrados semanalmente para máximo frescor.</p>
-          </div>
-        </div>
-        <div class="highlight-item">
-          <div class="highlight-item__icon" aria-hidden="true">🥐</div>
-          <div>
-            <h2 class="highlight-item__title">Padaria Fresca</h2>
-            <p class="highlight-item__desc">Quiches, bolos e folhados saindo quentinhos do forno.</p>
-          </div>
-        </div>
-        <div class="highlight-item">
-          <div class="highlight-item__icon" aria-hidden="true">🌿</div>
-          <div>
-            <h2 class="highlight-item__title">Ambiente Acolhedor</h2>
-            <p class="highlight-item__desc">Luz natural, música suave e Wi-Fi rápido para sua pausa.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Cardápio com Abas -->
-    <section id="cardapio" class="section">
-      <div class="container">
-        <div class="section__header section__header--center">
-          <span class="eyebrow">Cardápio da Casa</span>
-          <h2 class="section__title">Sabores preparados na hora</h2>
-          <p class="section__subtitle">
-            Escolha uma categoria abaixo para explorar nossos cafés especiais, doces artesanais e
-            salgados recém-saídos do forno.
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero__content">
+          <p class="eyebrow">Cafeteria artesanal &amp; padaria</p>
+          <h1 class="hero__title">Sua pausa com café fresco, pão quente e calma.</h1>
+          <p class="hero__desc">
+            Grãos 100% arábica de torra semanal, métodos coados na hora e fornadas artesanais
+            saídas do forno todos os dias.
           </p>
+          <div class="hero__actions">
+            <a href="#cardapio" class="btn btn--primary">Ver cardápio</a>
+            <a href="#clube" class="btn btn--secondary">Entrar no Clube</a>
+          </div>
+          <ul class="hero__stats" aria-label="Destaques da cafeteria">
+            <li><strong>100%</strong><span>Grãos Arábica</span></li>
+            <li><strong>48h</strong><span>Fermentação natural</span></li>
+            <li><strong>Wi-Fi</strong><span>Tomadas em todas as mesas</span></li>
+          </ul>
         </div>
 
-        <div id="menu-tabs" class="tabs" role="tablist" aria-label="Categorias do cardápio"></div>
-
-        <div
-          id="menu-panel"
-          class="menu-grid"
-          role="tabpanel"
-          tabindex="0"
-          aria-live="polite"
-        ></div>
-
-        <p class="menu-note">
-          * Preços e disponibilidade ilustrativos . Temos opções de leites vegetais
-          (aveia e amêndoas) sob consulta.
-        </p>
-      </div>
-    </section>
-
-    <!-- 5. Sobre Nós -->
-    <section id="sobre" class="section section--alt">
-      <div class="container about-grid">
-        <div class="about__media">
+        <div class="hero__media">
           <img
-            class="about__img"
-            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=960&q=80"
-            alt="Interior acolhedor da cafeteria Cofe Break com mesas de madeira e iluminação quente"
-            width="960"
-            height="720"
-            loading="lazy"
-            decoding="async"
+            src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80"
+            alt="Xícara de café especial servido em mesa de madeira no Cofe Break"
+            loading="eager"
           />
         </div>
-
-        <div class="about__text">
-          <span class="eyebrow">Nossa História</span>
-          <h2 class="section__title">Uma casa pensada para desacelerar</h2>
-          <p>
-            A <strong>Cofe Break</strong> nasceu do desejo de transformar o cafezinho do dia a dia
-            em um ritual prazeroso. Selecionamos grãos diretamente de fazendas parceiras de Minas
-            Gerais e do Espírito Santo, respeitando o tempo de cada extração e de cada fornada.
-          </p>
-          <p>
-            Seja para começar a manhã com uma quiche recém-assada, trabalhar com tranquilidade à
-            tarde ou reencontrar amigos, nossa mesa está sempre pronta para receber você.
-          </p>
-
-          <div class="stats-grid" aria-label="Números da Cofe Break">
-            <div class="stat">
-              <span class="stat__num">6+</span>
-              <span class="stat__label">Anos de história </span>
-            </div>
-            <div class="stat">
-              <span class="stat__num">85 mil</span>
-              <span class="stat__label">Cafés servidos </span>
-            </div>
-            <div class="stat">
-              <span class="stat__num">32</span>
-              <span class="stat__label">Receitas autorais</span>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- 6. Galeria -->
-    <section id="galeria" class="section">
+    <!-- Diferenciais -->
+    <section class="section section--alt" aria-label="Nossos diferenciais">
+      <div class="container highlights-grid">
+        <article class="highlight-item">
+          <span class="highlight-item__icon" aria-hidden="true">🌱</span>
+          <h2 class="highlight-item__title">Origem rastreada</h2>
+          <p class="highlight-item__desc">
+            Parceria direta com pequenos produtores do Sul de Minas e Caparaó.
+          </p>
+        </article>
+        <article class="highlight-item">
+          <span class="highlight-item__icon" aria-hidden="true">🥐</span>
+          <h2 class="highlight-item__title">Fornada do dia</h2>
+          <p class="highlight-item__desc">
+            Bolos, quiches e folhados preparados diariamente em nossa cozinha.
+          </p>
+        </article>
+        <article class="highlight-item">
+          <span class="highlight-item__icon" aria-hidden="true">💻</span>
+          <h2 class="highlight-item__title">Espaço para criar</h2>
+          <p class="highlight-item__desc">
+            Ambiente iluminado, música suave e internet rápida para trabalhar sem pressa.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Cardápio -->
+    <section id="cardapio" class="section">
       <div class="container">
-        <div class="section__header section__header--center">
-          <span class="eyebrow">Galeria</span>
-          <h2 class="section__title">Um pouco do nosso dia a dia</h2>
-          <p class="section__subtitle">
-            Clique em qualquer imagem para ampliar e conhecer nossos cafés, quiches, bolos e o
-            nosso espaço.
+        <div class="section__head">
+          <p class="eyebrow">Sabores da casa</p>
+          <h2 class="section__title">Nosso Cardápio</h2>
+          <p class="section__desc">
+            Escolha uma categoria abaixo e clique em qualquer item para ver ingredientes, alérgenos e preparo.
+          </p>
+        </div>
+
+        <div id="menu-tabs" class="menu-tabs" role="tablist" aria-label="Categorias do cardápio"></div>
+        <div id="menu-panel" class="menu-grid" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Galeria / Ambiente -->
+    <section id="galeria" class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Por dentro do Cofe Break</p>
+          <h2 class="section__title">Nosso Ambiente</h2>
+          <p class="section__desc">
+            Um refúgio acolhedor pensado nos mínimos detalhes para o seu café da manhã ou pausa da tarde.
           </p>
         </div>
 
@@ -287,79 +158,88 @@
       </div>
     </section>
 
-    <!-- Lightbox da Galeria -->
-    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visualização ampliada da foto">
-      <div class="lightbox__dialog">
-        <img id="lightbox-img" class="lightbox__img" src="" alt="" />
-        <p id="lightbox-caption" class="lightbox__caption"></p>
-        <div class="lightbox__controls">
-          <button id="lightbox-prev" type="button" class="btn btn--secondary btn--sm">← Anterior</button>
-          <button id="lightbox-close" type="button" class="btn btn--primary btn--sm">Fechar</button>
-          <button id="lightbox-next" type="button" class="btn btn--secondary btn--sm">Próxima →</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 7. Depoimentos -->
-    <section id="depoimentos" class="section section--alt">
+    <!-- Depoimentos -->
+    <section class="section" aria-label="Depoimentos de clientes">
       <div class="container">
-        <div class="section__header section__header--center">
-          <span class="eyebrow">Depoimentos</span>
-          <h2 class="section__title">Quem passa por aqui, volta</h2>
-          <p class="section__subtitle">
-            O carinho de quem faz da Cofe Break parte da rotina semanal.
-          </p>
+        <div class="section__head">
+          <p class="eyebrow">Quem frequenta recomenda</p>
+          <h2 class="section__title">O que dizem por aqui</h2>
         </div>
 
         <div id="testimonials-grid" class="testimonials-grid"></div>
       </div>
     </section>
 
-    <!-- 8. Clube Cofe Break (Login / Cadastro Otimizado) -->
-    <section id="clube" class="section">
-      <div class="container club-grid">
-        <div>
-          <span class="eyebrow">Clube Cofe Break</span>
-          <h2 class="section__title">Entre ou crie sua conta no nosso clube</h2>
-          <p class="section__subtitle">
-            Acesso rápido, leve e salvo diretamente no seu navegador (sem banco de dados externo).
-            Acompanhe seus selos e garanta cafés especiais por nossa conta.
+    <!-- Nossa História -->
+    <section id="historia" class="section section--alt">
+      <div class="container story-grid">
+        <div class="story__media">
+          <img
+            src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80"
+            alt="Interior aconchegante da cafeteria Cofe Break"
+            loading="lazy"
+          />
+        </div>
+        <div class="story__content">
+          <p class="eyebrow">Desde 2021</p>
+          <h2 class="section__title">Feito para desacelerar</h2>
+          <p>
+            O Cofe Break nasceu da vontade de transformar o cafezinho apressado do dia a dia em um
+            momento de prazer genuíno. Cada grão é moído na hora e cada receita da nossa cozinha leva
+            ingredientes frescos e tempo de verdade.
           </p>
+          <p>
+            Seja para uma reunião tranquila, leitura ou conversa com amigos, nossa mesa está sempre pronta.
+          </p>
+        </div>
+      </div>
+    </section>
 
-          <ul class="club-perks">
-            <li>
-              <span class="club-perks__dot" aria-hidden="true">1</span>
-              <div>
-                <strong>1 selo de boas-vindas</strong>
-                <div class="highlight-item__desc">Crie sua conta em segundos e já comece pontuando.</div>
-              </div>
-            </li>
-            <li>
-              <span class="club-perks__dot" aria-hidden="true">2</span>
-              <div>
-                <strong>A cada 10 cafés, o 11º é presente</strong>
-                <div class="highlight-item__desc">Acompanhe seu cartão fidelidade digital sempre à mão.</div>
-              </div>
-            </li>
-            <li>
-              <span class="club-perks__dot" aria-hidden="true">3</span>
-              <div>
-                <strong>Novidades da torra</strong>
-                <div class="highlight-item__desc">Fique por dentro dos microlotes sazonais da casa.</div>
-              </div>
-            </li>
+    <!-- Clube Cofe Break (Login / Cadastro / Recuperação) -->
+    <section id="clube" class="section">
+      <div class="container auth-grid">
+        <div class="auth-intro">
+          <p class="eyebrow">Programa de fidelidade</p>
+          <h2 class="section__title">Clube Cofe Break</h2>
+          <p class="section__desc">
+            Crie sua conta gratuita para acumular selos digitais, acompanhar benefícios e ganhar
+            cafés especiais toda semana.
+          </p>
+          <ul class="benefits-list">
+            <li>☕ A cada 9 cafés, o 10º é por nossa conta</li>
+            <li>🎂 Fatia de bolo cortesia no mês do seu aniversário</li>
+            <li>✨ Acesso antecipado aos microlotes sazonais</li>
           </ul>
         </div>
 
         <div class="auth-card">
-          <!-- Tela de Login / Cadastro -->
-          <div id="auth-view">
-            <div class="auth-tabs" role="tablist" aria-label="Acesso ao Clube Cofe Break">
+          <!-- Área logada -->
+          <div id="member-area" hidden>
+            <p class="eyebrow">Bem-vindo(a) de volta</p>
+            <h3 id="member-name" class="section__title" style="font-size: 1.5rem;"></h3>
+            <p id="member-email" class="highlight-item__desc" style="margin-bottom: 1.25rem;"></p>
+
+            <div class="loyalty-box">
+              <strong>Cartão Fidelidade</strong>
+              <p id="member-stamps" class="highlight-item__desc">3 de 10 selos acumulados</p>
+              <button id="add-stamp-btn" type="button" class="btn btn--secondary" style="margin-top: 0.75rem;">
+                + Registrar visita de hoje
+              </button>
+            </div>
+
+            <button id="logout-btn" type="button" class="btn btn--primary" style="width: 100%; margin-top: 1.25rem;">
+              Sair da conta
+            </button>
+          </div>
+
+          <!-- Área de Login / Cadastro / Recuperação -->
+          <div id="auth-forms-wrap">
+            <div class="auth-tabs" role="tablist" aria-label="Acesso ao Clube">
               <button
                 id="auth-tab-login"
                 type="button"
-                role="tab"
                 class="auth-tab"
+                role="tab"
                 aria-selected="true"
                 aria-controls="login-form"
               >
@@ -368,8 +248,8 @@
               <button
                 id="auth-tab-register"
                 type="button"
-                role="tab"
                 class="auth-tab"
+                role="tab"
                 aria-selected="false"
                 aria-controls="register-form"
               >
@@ -415,9 +295,12 @@
                   <input id="login-remember" type="checkbox" checked />
                   <span>Manter conectado</span>
                 </label>
+                <button id="forgot-pass-btn" type="button" class="link-btn">
+                  Esqueci minha senha
+                </button>
               </div>
 
-              <button type="submit" class="btn btn--primary" style="width: 100%">
+              <button type="submit" class="btn btn--primary" style="width: 100%;">
                 Entrar no Clube
               </button>
             </form>
@@ -451,7 +334,7 @@
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="reg-password">Criar senha (mín. 6 caracteres)</label>
+                <label class="form-label" for="reg-password">Senha (mín. 6 caracteres)</label>
                 <div class="input-wrap">
                   <input
                     id="reg-password"
@@ -468,165 +351,246 @@
                 <p id="reg-password-err" class="form-error" aria-live="polite"></p>
               </div>
 
-              <button type="submit" class="btn btn--primary" style="width: 100%">
+              <button type="submit" class="btn btn--primary" style="width: 100%;">
                 Criar minha conta
               </button>
             </form>
 
-            <div id="auth-status" class="form-status" role="status" aria-live="polite"></div>
-          </div>
+            <!-- Formulário de Recuperação de Senha -->
+            <form id="recover-form" hidden novalidate>
+              <p class="highlight-item__desc" style="margin-bottom: 1rem;">
+                Informe o e-mail da sua conta e escolha uma nova senha de acesso.
+              </p>
 
-          <!-- Painel do Cliente Autenticado -->
-          <div id="member-view" hidden>
-            <div class="member-panel__header">
-              <div>
-                <h3 id="member-name" class="menu-card__title">Olá!</h3>
-                <span id="member-email" class="highlight-item__desc"></span>
+              <div class="form-group">
+                <label class="form-label" for="rec-email">E-mail cadastrado</label>
+                <input
+                  id="rec-email"
+                  class="form-input"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="voce@exemplo.com"
+                  required
+                />
+                <p id="rec-email-err" class="form-error" aria-live="polite"></p>
               </div>
-              <button id="logout-btn" type="button" class="btn btn--secondary btn--sm">Sair</button>
-            </div>
 
-            <div class="loyalty-card">
-              <strong>Seu Cartão Fidelidade Digital</strong>
-              <div id="stamps-grid" class="stamps-grid"></div>
-              <p id="stamps-counter" class="highlight-item__desc" aria-live="polite"></p>
-            </div>
+              <div class="form-group">
+                <label class="form-label" for="rec-password">Nova senha (mín. 6 caracteres)</label>
+                <div class="input-wrap">
+                  <input
+                    id="rec-password"
+                    class="form-input"
+                    type="password"
+                    autocomplete="new-password"
+                    placeholder="Digite a nova senha"
+                    required
+                  />
+                  <button type="button" class="toggle-pass" data-target="rec-password" aria-pressed="false">
+                    Mostrar
+                  </button>
+                </div>
+                <p id="rec-password-err" class="form-error" aria-live="polite"></p>
+              </div>
 
-            <button id="add-stamp-btn" type="button" class="btn btn--primary" style="width: 100%">
-              + Registrar café de hoje (simulação)
-            </button>
+              <div class="form-group">
+                <label class="form-label" for="rec-password-confirm">Confirmar nova senha</label>
+                <input
+                  id="rec-password-confirm"
+                  class="form-input"
+                  type="password"
+                  autocomplete="new-password"
+                  placeholder="Repita a nova senha"
+                  required
+                />
+                <p id="rec-password-confirm-err" class="form-error" aria-live="polite"></p>
+              </div>
+
+              <button type="submit" class="btn btn--primary" style="width: 100%; margin-bottom: 0.75rem;">
+                Redefinir senha
+              </button>
+              <button id="back-to-login-btn" type="button" class="btn btn--secondary" style="width: 100%;">
+                ← Voltar para o login
+              </button>
+            </form>
+
+            <div id="auth-status" class="auth-status" role="status" aria-live="polite"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 9. Visite-nos -->
-    <section id="visite-nos" class="section section--alt">
-      <div class="container">
-        <div class="section__header">
-          <span class="eyebrow">Visite-nos</span>
-          <h2 class="section__title">Venha tomar um café com a gente</h2>
-          <p class="section__subtitle">
-            Estamos esperando você com o moedor ligado e o forno quentinho.
-          </p>
+    <!-- Contato e Localização -->
+    <section id="contato" class="section section--alt">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">Venha tomar um café</p>
+          <h2 class="section__title">Horários &amp; Endereço</h2>
+          <ul class="contact-list">
+            <li><strong>Endereço:</strong> Rua das Acácias, 240 — Centro</li>
+            <li><strong>Segunda a Sexta:</strong> 07h30 às 20h00</li>
+            <li><strong>Sábados e Domingos:</strong> 08h30 às 18h30</li>
+            <li><strong>Telefone / WhatsApp:</strong> (11) 99999-0000</li>
+          </ul>
         </div>
-
-        <div class="visit-grid">
-          <div class="visit-card">
-            <ul class="visit-list">
-              <li>
-                <span aria-hidden="true">📍</span>
-                <div>
-                  <strong>Endereço </strong>
-                  <span>Rua das Acácias, 248 — Bairro Jardim Botânico, São Paulo - SP</span>
-                </div>
-              </li>
-              <li>
-                <span aria-hidden="true">🕒</span>
-                <div>
-                  <strong>Horário de funcionamento </strong>
-                  <span>Segunda a Sexta: 07h30 às 20h00<br />Sábados, Domingos e Feriados: 08h30 às 19h00</span>
-                </div>
-              </li>
-              <li>
-                <span aria-hidden="true">📱</span>
-                <div>
-                  <strong>Telefone / WhatsApp </strong>
-                  <a href="tel:+5511999990000">(11) 99999-0000</a>
-                </div>
-              </li>
-              <li>
-                <span aria-hidden="true">📷</span>
-                <div>
-                  <strong>Instagram </strong>
-                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">@cofebreak.artesanal</a>
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          <div class="map-card">
-            <svg
-              class="map-svg"
-              viewBox="0 0 640 360"
-              role="img"
-              aria-label="Mapa ilustrativo mostrando a localização da cafeteria Cofe Break na Rua das Acácias, 248"
-            >
-              <rect width="640" height="360" fill="var(--surface)" />
-              <!-- Ruas ilustrativas -->
-              <path d="M0 110 H640 M0 250 H640 M180 0 V360 M430 0 V360" stroke="var(--bg)" stroke-width="26" />
-              <path d="M0 110 H640 M0 250 H640 M180 0 V360 M430 0 V360" stroke="var(--border)" stroke-width="2" stroke-dasharray="8 8" />
-              <!-- Parque ilustrativo -->
-              <rect x="465" y="135" width="135" height="90" rx="16" fill="var(--accent-soft)" />
-              <text x="532" y="185" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text-muted)">Praça Central</text>
-              <!-- Nomes das vias -->
-              <text x="305" y="104" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text-muted)">Av. das Palmeiras</text>
-              <text x="305" y="244" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text-muted)">Rua das Acácias</text>
-              <!-- Pino da Cofe Break -->
-              <g transform="translate(310, 210)">
-                <circle r="28" fill="var(--accent)" opacity="0.22" />
-                <circle r="16" fill="var(--accent)" />
-                <text y="5" text-anchor="middle" font-size="14" fill="var(--on-accent)">☕</text>
-                <rect x="-72" y="-54" width="144" height="30" rx="15" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="1.5" />
-                <text y="-34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Cofe Break • Nº 248</text>
-              </g>
-            </svg>
-            <div class="map-card__footer">
-              <span>Estacionamento conveniado ao lado e espaço pet friendly.</span>
-              <a
-                class="btn btn--secondary btn--sm"
-                href="https://maps.google.com/?q=Cafeteria+Cofe+Break"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Abrir no Google Maps
-              </a>
-            </div>
-          </div>
+        <div class="contact-card">
+          <h3>Encomendas &amp; Eventos</h3>
+          <p>
+            Quer levar nossos quiches, bolos ou coffee break artesanal para a sua empresa?
+            Fale com a nossa equipe e montamos um cardápio sob medida.
+          </p>
+          <a href="mailto:contato@cofebreak.com.br" class="btn btn--primary">
+            Enviar e-mail
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 10. Rodapé -->
+  <!-- Rodapé -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="#inicio" class="brand">Cofe Break</a>
-          <p class="section__subtitle" style="margin-top: 0.75rem; font-size: 0.94rem;">
-            Cafeteria artesanal feita à mão todos os dias. Grãos especiais, torra fresca e boa
-            companhia.
-          </p>
-        </div>
-
-        <div>
-          <h2 class="footer-heading">Navegação</h2>
-          <ul class="footer-links">
-            <li><a href="#inicio">Início</a></li>
-            <li><a href="#cardapio">Cardápio</a></li>
-            <li><a href="#sobre">Sobre nós</a></li>
-            <li><a href="#galeria">Galeria</a></li>
-            <li><a href="#clube">Clube Cofe Break</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h2 class="footer-heading">Redes &amp; Contato</h2>
-          <ul class="footer-links">
-            <li><a href="#visite-nos">Rua das Acácias, 248 </a></li>
-            <li><a href="tel:+5511999990000">(11) 99999-0000</a></li>
-            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="https://wa.me/5511999990000" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 Cofe Break. Todos os direitos reservados.</span>
-        <span>Feito com foco em acessibilidade (WCAG 2.1 AA).</span>
-      </div>
+    <div class="container footer-inner">
+      <p>© <span id="current-year"></span> Cofe Break. Todos os direitos reservados.</p>
+      <a href="#topo" class="back-to-top">Voltar ao topo ↑</a>
     </div>
   </footer>
+
+  <!-- Lightbox da Galeria -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visualização da foto">
+    <button id="lightbox-close" type="button" class="icon-btn lightbox__close" aria-label="Fechar foto">✕</button>
+    <figure class="lightbox__figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- Modal de Detalhes do Produto -->
+  <div id="product-modal" class="product-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pm-title">
+    <div class="product-modal__backdrop"></div>
+    <div class="product-modal__dialog">
+      <button id="pm-close" type="button" class="icon-btn product-modal__close" aria-label="Fechar detalhes do produto">✕</button>
+      <div class="product-modal__media">
+        <img id="pm-img" src="" alt="" />
+        <span id="pm-tag" class="menu-card__tag"></span>
+      </div>
+      <div class="product-modal__body">
+        <div class="menu-card__top">
+          <h3 id="pm-title" class="section__title" style="font-size: 1.65rem; margin: 0;"></h3>
+          <span id="pm-price" class="menu-card__price" style="font-size: 1.25rem;"></span>
+        </div>
+        <p id="pm-desc" class="menu-card__desc" style="margin: 0.65rem 0 1.25rem;"></p>
+
+        <dl class="pm-specs">
+          <div>
+            <dt>🍽️ Porção</dt>
+            <dd id="pm-portion"></dd>
+          </div>
+          <div>
+            <dt>🧾 Ingredientes</dt>
+            <dd id="pm-ingredients"></dd>
+          </div>
+          <div>
+            <dt>⚠️ Alérgenos e restrições</dt>
+            <dd id="pm-allergens"></dd>
+          </div>
+          <div>
+            <dt>👨‍🍳 Modo de preparo</dt>
+            <dd id="pm-prep"></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <!-- Widget Flutuante de Acessibilidade (Voz + Personalização Total) -->
+  <button
+    id="a11y-fab"
+    type="button"
+    class="a11y-fab"
+    aria-label="Abrir menu de acessibilidade"
+    aria-expanded="false"
+    aria-controls="a11y-panel"
+    title="Menu de Acessibilidade"
+  >
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <circle cx="12" cy="4.5" r="2" />
+      <path d="M5 8.5h14M12 8.5v5m0 0-3 6m3-6 3 6" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <aside id="a11y-panel" class="a11y-panel" role="dialog" aria-label="Menu de Acessibilidade" aria-hidden="true">
+    <div class="a11y-panel__head">
+      <strong>Menu de Acessibilidade</strong>
+      <button id="a11y-close" type="button" class="icon-btn" aria-label="Fechar menu de acessibilidade">✕</button>
+    </div>
+
+    <div class="a11y-panel__body">
+      <div class="a11y-grid">
+        <button type="button" class="a11y-opt" data-a11y="tts">
+          <span class="a11y-opt__icon">🔊</span>
+          <span>Ler em Voz Alta</span>
+        </button>
+        <button type="button" class="a11y-opt" data-a11y="font-up">
+          <span class="a11y-opt__icon">A+</span>
+          <span>Texto Maior</span>
+        </button>
+        <button type="button" class="a11y-opt" data-a11y="font-down">
+          <span class="a11y-opt__icon">A-</span>
+          <span>Texto Menor</span>
+        </button>
+        <button type="button" class="a11y-opt" data-a11y="contrast">
+          <span class="a11y-opt__icon">◐</span>
+          <span>Alto Contraste</span>
+        </button>
+        <button type="button" class="a11y-opt" data-a11y="links">
+          <span class="a11y-opt__icon">🔗</span>
+          <span>Destacar Links</span>
+        </button>
+        <button type="button" class="a11y-opt" data-a11y="spacing">
+          <span class="a11y-opt__icon">↔</span>
+          <span>Espaçamento</span>
+        </button>
+        <button type="button" class="a11y-opt" data-a11y="dyslexia">
+          <span class="a11y-opt__icon">Aa</span>
+          <span>Fonte Dislexia</span>
+        </button>
+        <button type="button" class="a11y-opt" data-a11y="grayscale">
+          <span class="a11y-opt__icon">🎨</span>
+          <span>Escala de Cinza</span>
+        </button>
+        <button type="button" class="a11y-opt" data-a11y="no-motion">
+          <span class="a11y-opt__icon">⏸</span>
+          <span>Pausar Animações</span>
+        </button>
+        <button type="button" class="a11y-opt" data-a11y="cursor">
+          <span class="a11y-opt__icon">🖱️</span>
+          <span>Cursor Grande</span>
+        </button>
+      </div>
+
+      <p id="a11y-tts-tip" class="a11y-tip" hidden>
+        Modo leitura ativo: clique em qualquer texto do site para ouvir, ou clique em "Ler em Voz Alta" novamente para parar.
+      </p>
+
+      <button id="a11y-reset" type="button" class="btn btn--secondary" style="width: 100%; margin-top: 0.75rem;">
+        ↺ Redefinir tudo
+      </button>
+    </div>
+  </aside>
+
+  <!-- VLibras Oficial (Tradução para Libras) -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget("https://vlibras.gov.br/app");
+  </script>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

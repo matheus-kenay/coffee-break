@@ -1,4 +1,4 @@
-# Cofe Break — Site da Cafeteria Artesanal
+# Coffee Break — Site da Cafeteria Artesanal
 
 Site de página única em português do Brasil (`pt-BR`), otimizado para performance, acessibilidade (WCAG 2.1 AA) e uso imediato no navegador (apenas frontend, sem necessidade de servidor ou banco de dados).
 

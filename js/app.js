@@ -519,4 +519,153 @@
   if (existingSession) {
     renderMember(existingSession);
   }
+// --------------------------------------------------------------------------
+  // 8. Animação Interativa do Hero (Parallax 3D + Partículas de Aroma + Brilho)
+  // --------------------------------------------------------------------------
+  const heroSection = document.getElementById("inicio");
+  const heroImg = heroSection?.querySelector(".hero__img");
+  const heroCanvas = document.getElementById("hero-canvas");
+  const heroGlow = document.getElementById("hero-glow");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (heroSection && heroImg && heroCanvas && !prefersReducedMotion) {
+    const ctx = heroCanvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let isHeroVisible = true;
+    let time = 0;
+
+    // Posição suave do mouse (interpolação para não dar "trancos")
+    const mouse = { targetX: 0, targetY: 0, currentX: 0, currentY: 0, px: -999, py: -999 };
+
+    // Partículas douradas + vapor suave
+    const PARTICLE_COUNT = 38;
+    const particles = [];
+
+    function resizeCanvas() {
+      const rect = heroSection.getBoundingClientRect();
+      width = heroCanvas.width = rect.width;
+      height = heroCanvas.height = rect.height;
+    }
+
+    function createParticle(randomY = false) {
+      const isSteam = Math.random() < 0.28;
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : height + Math.random() * 60,
+        radius: isSteam ? 28 + Math.random() * 45 : 1.2 + Math.random() * 2.8,
+        speedY: isSteam ? 0.25 + Math.random() * 0.35 : 0.3 + Math.random() * 0.65,
+        drift: (Math.random() - 0.5) * 0.4,
+        alpha: isSteam ? 0.035 + Math.random() * 0.04 : 0.25 + Math.random() * 0.55,
+        phase: Math.random() * Math.PI * 2,
+        isSteam
+      };
+    }
+
+    resizeCanvas();
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      particles.push(createParticle(true));
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+
+    // Acompanha o mouse sobre o Hero
+    heroSection.addEventListener("pointermove", (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width;
+      const relY = (e.clientY - rect.top) / rect.height;
+
+      mouse.targetX = (relX - 0.5) * 2; // -1 a 1
+      mouse.targetY = (relY - 0.5) * 2;
+      mouse.px = e.clientX - rect.left;
+      mouse.py = e.clientY - rect.top;
+
+      if (heroGlow) {
+        heroGlow.style.setProperty("--mx", `${mouse.px}px`);
+        heroGlow.style.setProperty("--my", `${mouse.py}px`);
+      }
+    });
+
+    heroSection.addEventListener("pointerleave", () => {
+      mouse.targetX = 0;
+      mouse.targetY = 0;
+      mouse.px = -999;
+      mouse.py = -999;
+    });
+
+    // Pausa a animação quando o usuário rolar para fora do Hero (economiza bateria/CPU)
+    if ("IntersectionObserver" in window) {
+      const heroObserver = new IntersectionObserver(
+        (entries) => {
+          isHeroVisible = entries[0].isIntersecting;
+        },
+        { threshold: 0.05 }
+      );
+      heroObserver.observe(heroSection);
+    }
+
+    function animateHero() {
+      if (isHeroVisible) {
+        time += 0.012;
+
+        // Suaviza o movimento da foto com o mouse
+        mouse.currentX += (mouse.targetX - mouse.currentX) * 0.05;
+        mouse.currentY += (mouse.targetY - mouse.currentY) * 0.05;
+
+        // Efeito Parallax na rolagem + Zoom lento contínuo (Ken Burns)
+        const scrollY = Math.min(window.scrollY, height);
+        const parallaxY = scrollY * 0.22;
+        const breatheScale = 1.09 + Math.sin(time * 0.6) * 0.025;
+        const moveX = -mouse.currentX * 16;
+        const moveY = -mouse.currentY * 12 + parallaxY;
+
+        heroImg.style.transform = `translate3d(${moveX}px, ${moveY}px, 0) scale(${breatheScale})`;
+
+        // Desenha as partículas e vapor no Canvas
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.y -= p.speedY;
+          p.x += Math.sin(time + p.phase) * 0.35 + p.drift;
+
+          // Leve reação das partículas douradas ao cursor
+          if (!p.isSteam && mouse.px > 0) {
+            const dx = p.x - mouse.px;
+            const dy = p.y - mouse.py;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 110 && dist > 0) {
+              const force = (110 - dist) / 110;
+              p.x += (dx / dist) * force * 1.4;
+              p.y += (dy / dist) * force * 1.4;
+            }
+          }
+
+          if (p.y < -p.radius * 2) {
+            particles[i] = createParticle(false);
+            continue;
+          }
+
+          if (p.isSteam) {
+            const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
+            grad.addColorStop(0, `rgba(255, 244, 228, ${p.alpha})`);
+            grad.addColorStop(1, "rgba(255, 244, 228, 0)");
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            const twinkle = p.alpha * (0.65 + 0.35 * Math.sin(time * 2.5 + p.phase));
+            ctx.fillStyle = `rgba(244, 198, 128, ${twinkle})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+      requestAnimationFrame(animateHero);
+    }
+
+    animateHero();
+  }
 })();

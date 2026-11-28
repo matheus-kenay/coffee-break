@@ -528,7 +528,7 @@
   const heroGlow = document.getElementById("hero-glow");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (heroSection && heroImg && heroCanvas && !prefersReducedMotion) {
+  if (heroSection && heroImg && heroCanvas) {
     const ctx = heroCanvas.getContext("2d");
     let width = 0;
     let height = 0;
